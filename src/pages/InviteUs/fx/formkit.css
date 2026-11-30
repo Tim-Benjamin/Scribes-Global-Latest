@@ -1,0 +1,405 @@
+/* =========================================================
+   FORM KIT — shared by /invite-us and /volunteer (prefix fk-)
+   ========================================================= */
+
+/* ---------- Editorial form shell ---------- */
+.fk-form {
+  position: relative;
+  display: grid;
+  color-scheme: dark;
+}
+
+.fk-group {
+  display: grid;
+  grid-template-columns: minmax(13rem, 0.38fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 5rem);
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 0;
+  min-width: 0;
+}
+
+.fk-group-head {
+  position: sticky;
+  top: 7.5rem;
+  align-self: start;
+  display: grid;
+  gap: 0.6rem;
+  padding: 0;
+  float: none;
+}
+
+.fk-group-num {
+  font-size: clamp(3.2rem, 7vw, 6.5rem);
+  font-weight: 900;
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--fg-faint);
+  transition: color 0.6s var(--ease-out), -webkit-text-stroke-color 0.6s var(--ease-out);
+}
+
+.fk-group.is-active .fk-group-num,
+.fk-group:focus-within .fk-group-num {
+  color: var(--fg);
+  -webkit-text-stroke-color: var(--fg);
+}
+
+.fk-group-title {
+  font-size: var(--step-2);
+  font-weight: 750;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+}
+
+.fk-group-body {
+  display: grid;
+  gap: clamp(2rem, 3.5vw, 3rem);
+  min-width: 0;
+}
+
+.fk-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.8rem, 3vw, 2.6rem) clamp(1.5rem, 3vw, 3rem);
+}
+
+.fk-wide {
+  grid-column: 1 / -1;
+}
+
+/* Bigger, heavier fields than the global default */
+.fk-form .field input,
+.fk-form .field textarea {
+  font-size: var(--step-2);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--fg);
+  padding-block: 0.7rem 0.85rem;
+}
+
+.fk-form .field textarea {
+  font-size: var(--step-1);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  min-height: 9rem;
+}
+
+.fk-form .field input[type="date"],
+.fk-form .field input[type="time"] {
+  min-height: 3.6rem;
+}
+
+.fk-form .field label {
+  transition: color 0.4s var(--ease-out), transform 0.5s var(--ease-out);
+  transform-origin: 0 50%;
+}
+
+.fk-form .field:focus-within label {
+  color: var(--fg);
+  transform: translateX(0.35rem);
+}
+
+.fk-form .field input::placeholder,
+.fk-form .field textarea::placeholder {
+  font-weight: 450;
+}
+
+.fk-form .field::before {
+  content: "";
+  position: absolute;
+  left: -0.9rem;
+  top: 0.32rem;
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  background: var(--accent);
+  transform: scale(0);
+  transition: transform 0.5s var(--ease-back);
+}
+
+.fk-form .field:focus-within::before {
+  transform: scale(1);
+}
+
+/* ---------- Footer / errors ---------- */
+.fk-foot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1.5rem clamp(1.5rem, 4vw, 4rem);
+  align-items: center;
+  padding-top: clamp(2rem, 4vw, 3rem);
+  border-top: 1px solid var(--line);
+}
+
+.fk-consent {
+  max-width: 46ch;
+  color: var(--fg-soft);
+  font-size: var(--step--1);
+  line-height: 1.6;
+}
+
+.fk-error {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--r-chip);
+  background: rgba(18, 6, 31, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #fff;
+  font-weight: 650;
+}
+
+.fk-error::before {
+  content: "!";
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  background: var(--magenta);
+  font-weight: 900;
+}
+
+.fk-sending .rb-roll {
+  animation: fk-pulse 1s ease-in-out infinite alternate;
+}
+
+@keyframes fk-pulse {
+  to { opacity: 0.45; }
+}
+
+/* ---------- Chip groups ---------- */
+.fk-chips {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.fk-chips-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.9rem;
+  margin-bottom: 1rem;
+  padding: 0;
+  font-size: var(--step--1);
+  font-weight: 650;
+  color: var(--fg-soft);
+}
+
+.fk-chips-prompt {
+  font-weight: 450;
+  font-style: italic;
+  color: var(--fg-faint);
+}
+
+.fk-chips-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.fk-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  padding: 0.72rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: var(--step-0);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  user-select: none;
+  isolation: isolate;
+  overflow: hidden;
+  transition: border-color 0.35s var(--ease-out), color 0.35s var(--ease-out), gap 0.45s var(--ease-out), transform 0.45s var(--ease-back);
+}
+
+.fk-chip::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--fg);
+  transform: scale(0.4);
+  opacity: 0;
+  transition: transform 0.5s var(--ease-out), opacity 0.3s var(--ease-out);
+}
+
+.fk-chip:hover {
+  border-color: var(--fg);
+}
+
+.fk-chip:active {
+  transform: scale(0.96);
+}
+
+.fk-chip input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.fk-chip-dot {
+  width: 0;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--magenta);
+  transition: width 0.45s var(--ease-back);
+}
+
+.fk-chip.is-on {
+  gap: 0.55rem;
+  color: var(--bg);
+  border-color: var(--fg);
+}
+
+.fk-chip.is-on::before {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.fk-chip.is-on .fk-chip-dot {
+  width: 0.55rem;
+}
+
+.fk-chip:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ---------- Success ---------- */
+.fk-success {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 1.4rem;
+  padding: clamp(4rem, 10vw, 8rem) 0;
+  text-align: center;
+  isolation: isolate;
+}
+
+.fk-success-mark {
+  display: grid;
+  place-items: center;
+  width: 5.5rem;
+  height: 5.5rem;
+  border-radius: 50%;
+  background: var(--fg);
+  color: var(--bg);
+  animation: fk-pop 0.9s var(--ease-back) both;
+}
+
+.fk-success-mark svg {
+  width: 2.2rem;
+  height: 2.2rem;
+}
+
+.fk-success-mark path {
+  stroke-dasharray: 30;
+  stroke-dashoffset: 30;
+  animation: fk-draw 0.7s 0.35s var(--ease-out) forwards;
+}
+
+@keyframes fk-pop {
+  from { transform: scale(0) rotate(-40deg); }
+  to { transform: scale(1) rotate(0); }
+}
+
+@keyframes fk-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+.fk-success-label {
+  font-weight: 650;
+  color: var(--fg-soft);
+}
+
+.fk-success-title {
+  max-width: 14ch;
+}
+
+.fk-success-copy {
+  max-width: 36ch;
+  color: var(--fg-soft);
+}
+
+.fk-confetti {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.fk-confetti-d {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  margin: -0.5rem 0 0 -0.5rem;
+  border-radius: 50%;
+  background: var(--c);
+  opacity: 0;
+}
+
+.fk-confetti-d.is-ring {
+  background: transparent;
+  border: 2px solid var(--c);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fk-success-mark,
+  .fk-success-mark path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .fk-group {
+    grid-template-columns: 1fr;
+  }
+
+  .fk-group-head {
+    position: static;
+    grid-template-columns: auto 1fr;
+    align-items: end;
+    gap: 1rem;
+  }
+
+  .fk-group-num {
+    font-size: 3.4rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .fk-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .fk-foot {
+    grid-template-columns: 1fr;
+  }
+
+  .fk-chip {
+    padding: 0.62rem 0.95rem;
+    font-size: 0.95rem;
+  }
+
+  .fk-form .field::before {
+    left: auto;
+    right: 0;
+  }
+}

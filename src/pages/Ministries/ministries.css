@@ -1,0 +1,400 @@
+/* =========================================================
+   MINISTRIES  (prefix: mi-)
+   ========================================================= */
+
+.page-ministries {
+  overflow-x: clip;
+}
+
+/* ---------- Hero ---------- */
+.mi-hero .ph-intro {
+  font-size: var(--step-2);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--fg);
+}
+
+.mi-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.mi-hero-meta li {
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: var(--step--1);
+  font-weight: 650;
+}
+
+.mi-hero-meta li:last-child {
+  background: var(--fg);
+  color: var(--bg);
+  border-color: var(--fg);
+}
+
+/* ---------- Manifesto (night) ---------- */
+.mi-man-trail {
+  padding-block: clamp(7rem, 18vw, 16rem);
+}
+
+.mi-man-trail .it-img {
+  width: clamp(10rem, 16vw, 17rem);
+}
+
+.mi-man-inner {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  pointer-events: none;
+}
+
+.mi-man-statement {
+  font-size: clamp(2.3rem, 7.2vw, 8rem);
+  font-weight: 850;
+  letter-spacing: -0.05em;
+  line-height: 0.95;
+}
+
+.mi-man-line {
+  display: block;
+}
+
+.mi-man-line--alt {
+  padding-left: 1em;
+  font-weight: 300;
+  font-style: italic;
+  letter-spacing: -0.04em;
+  color: var(--accent);
+}
+
+.mi-man-line:last-child {
+  max-width: 16ch;
+  margin-left: auto;
+  text-align: right;
+  color: var(--fg-soft);
+}
+
+@media (max-width: 760px) {
+  .mi-man-line:last-child {
+    margin-left: 0;
+    text-align: left;
+  }
+
+  .mi-man-line--alt {
+    padding-left: 0.5em;
+  }
+}
+
+/* ---------- Index ---------- */
+.mi-hl .hl-title {
+  font-size: clamp(2.2rem, 6.4vw, 6.8rem);
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  line-height: 0.95;
+}
+
+.mi-hl .hl-aside {
+  font-size: var(--step-2);
+  font-weight: 800;
+  color: var(--fg-faint);
+}
+
+@media (hover: none), (max-width: 760px) {
+  .mi-hl .hl-title {
+    font-size: var(--step-3);
+  }
+
+  .mi-hl .hl-aside {
+    font-size: var(--step-0);
+  }
+}
+
+/* ---------- Ministry scenes ---------- */
+.mi-scene {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100svh;
+  padding-block: clamp(5rem, 10vw, 8rem) clamp(2rem, 4vw, 3rem);
+  overflow: hidden;
+}
+
+.mi-word {
+  position: relative;
+  display: grid;
+  margin-bottom: clamp(-6rem, -5vw, -2rem);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+.mi-word > span {
+  grid-area: 1 / 1;
+  font-size: clamp(6rem, 26vw, 30rem);
+  font-weight: 900;
+  letter-spacing: -0.06em;
+  line-height: 0.8;
+  text-transform: uppercase;
+  padding-inline: var(--gutter);
+}
+
+.mi-word-outline {
+  color: transparent;
+  -webkit-text-stroke: max(1px, 0.012em) var(--fg-faint);
+}
+
+.mi-word-solid {
+  color: var(--fg);
+  opacity: 0.14;
+  clip-path: inset(0% 100% 0% 0%);
+}
+
+.mi-scene--flip .mi-word > span {
+  text-align: right;
+}
+
+.mi-scene-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(2rem, 6vw, 7rem);
+  align-items: center;
+}
+
+.mi-scene--flip .mi-scene-media {
+  order: 2;
+}
+
+.mi-scene-media {
+  aspect-ratio: 4 / 5;
+  max-height: 68svh;
+  width: 100%;
+  box-shadow: var(--shadow-lg);
+}
+
+.mi-scene--cyan .mi-scene-media {
+  transform: rotate(1.5deg);
+}
+
+.mi-scene--magenta .mi-scene-media {
+  transform: rotate(-1.5deg);
+}
+
+.mi-scene-copy {
+  display: grid;
+  gap: clamp(1.1rem, 2.2vw, 1.8rem);
+  justify-items: start;
+}
+
+.mi-scene-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.mi-scene-count {
+  font-weight: 800;
+  font-size: var(--step-1);
+}
+
+.mi-scene-statement {
+  font-size: clamp(1.7rem, 3.4vw, 3.4rem);
+  font-weight: 300;
+  font-style: italic;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  max-width: 18ch;
+}
+
+.mi-scene-desc {
+  color: var(--fg-soft);
+  max-width: 30rem;
+}
+
+.mi-scene-foot {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.2rem;
+  margin-top: clamp(2.5rem, 6vh, 4rem);
+  font-size: var(--step--1);
+  font-weight: 700;
+  color: var(--fg-soft);
+}
+
+.mi-progress {
+  position: relative;
+  height: 2px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.mi-progress-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--fg);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mi-progress-fill {
+    transform: scaleX(1);
+  }
+}
+
+@media (max-width: 899px) {
+  .mi-scene {
+    min-height: 0;
+  }
+
+  .mi-scene-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mi-scene--flip .mi-scene-media {
+    order: 0;
+  }
+
+  .mi-scene-media {
+    aspect-ratio: 4 / 4.2;
+    max-height: none;
+  }
+
+  .mi-word {
+    margin-bottom: -1.2rem;
+  }
+}
+
+/* ---------- Interlude (night) ---------- */
+.mi-int {
+  position: relative;
+  height: clamp(14rem, 30vw, 28rem);
+  overflow: hidden;
+}
+
+.mi-int-band {
+  position: absolute;
+  top: 50%;
+  left: -5%;
+  width: 110%;
+  padding-block: clamp(0.6rem, 1.3vw, 1.1rem);
+}
+
+.mi-int-band--a {
+  z-index: 2;
+  transform: translateY(-50%) rotate(-3.5deg);
+  background: var(--paper);
+  color: var(--night);
+  --fg: var(--night);
+}
+
+.mi-int-band--b {
+  transform: translateY(-50%) rotate(4deg);
+  background: var(--cyan);
+  color: var(--night);
+}
+
+.mi-int-word {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(1rem, 2.4vw, 2.4rem);
+  padding-right: clamp(1rem, 2.4vw, 2.4rem);
+  font-size: clamp(2.4rem, 6.8vw, 7.2rem);
+  font-weight: 900;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.mi-int-band--b .mi-int-word {
+  font-weight: 300;
+  font-style: italic;
+  font-size: clamp(1.8rem, 4.6vw, 4.8rem);
+}
+
+.mi-int-star {
+  font-size: 0.5em;
+  color: var(--magenta);
+  -webkit-text-stroke: 0;
+}
+
+/* ---------- Calling ---------- */
+.mi-call-panel {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: var(--r-media);
+  min-height: min(86svh, 54rem);
+  display: flex;
+  align-items: flex-end;
+}
+
+.mi-call-panel .gfield {
+  z-index: -1;
+}
+
+.mi-call-inner {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  width: 100%;
+  padding: clamp(1.5rem, 5vw, 5rem);
+}
+
+.mi-call-title {
+  font-size: clamp(3rem, 10vw, 11rem);
+  font-weight: 900;
+  letter-spacing: -0.055em;
+  line-height: 0.84;
+}
+
+.mi-call-line {
+  display: block;
+}
+
+.mi-call-line--alt {
+  padding-left: 0.6em;
+  color: transparent;
+  -webkit-text-stroke: max(1px, 0.016em) var(--paper);
+}
+
+.mi-call-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+}
+
+.mi-call-copy {
+  max-width: 34rem;
+  color: var(--fg-soft);
+}
+
+.mi-call-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+@media (max-width: 520px) {
+  .mi-call-line--alt {
+    padding-left: 0;
+  }
+
+  .mi-call .wrap {
+    padding-inline: 0.75rem;
+  }
+}

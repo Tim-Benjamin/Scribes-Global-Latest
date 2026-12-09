@@ -1,0 +1,292 @@
+/* =========================================================
+   MINISTRY DETAIL — /ministries/:slug
+   --min-accent is the ministry's own brand colour (purple / cyan / magenta).
+   ========================================================= */
+
+.mind .ph--cover .kicker::before {
+  background: var(--min-accent);
+}
+
+.mind .ph-cover-scrim {
+  background:
+    linear-gradient(180deg, rgba(18, 6, 31, 0.72) 0%, rgba(18, 6, 31, 0.35) 38%, rgba(18, 6, 31, 0.45) 60%, rgba(18, 6, 31, 0.94) 100%),
+    linear-gradient(90deg, color-mix(in srgb, var(--min-accent) 45%, transparent) 0%, transparent 65%);
+}
+
+/* ---------- About ---------- */
+.mind-about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: start;
+}
+
+.mind-about-head {
+  position: sticky;
+  top: 7rem;
+  display: block;
+}
+
+.mind-about-body {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.mind-lead {
+  font-weight: 650;
+  max-width: 38rem;
+}
+
+.mind-story {
+  display: grid;
+  gap: 1.2rem;
+  max-width: 40rem;
+  color: var(--fg-soft);
+}
+
+.mind-founded {
+  display: inline-flex;
+  gap: 0.6rem;
+  align-items: baseline;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  font-weight: 650;
+}
+
+.mind-founded span {
+  color: var(--fg-faint);
+  font-weight: 500;
+}
+
+@media (max-width: 860px) {
+  .mind-about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mind-about-head {
+    position: static;
+  }
+}
+
+/* ---------- Gallery ---------- */
+.mind-films {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
+  margin-top: clamp(2rem, 5vw, 4rem);
+}
+
+.mind-film {
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.mind-film video,
+.mind-film-btn {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--r-media);
+  overflow: hidden;
+  background: #000;
+  object-fit: cover;
+}
+
+.mind-film-btn {
+  position: relative;
+  display: block;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+}
+
+.mind-film-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s var(--ease-out), opacity 0.4s;
+  opacity: 0.85;
+}
+
+.mind-film-btn:hover img,
+.mind-film-btn:focus-visible img {
+  transform: scale(1.05);
+  opacity: 1;
+}
+
+.mind-film-play {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--min-accent);
+  color: #fff;
+  font-size: 1.1rem;
+  padding-left: 0.2rem;
+}
+
+.mind-film figcaption,
+.mind-pic figcaption {
+  color: var(--fg-soft);
+  font-size: var(--step--1);
+}
+
+.mind-pictures {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.6vw, 1.25rem);
+  margin-top: clamp(1.5rem, 4vw, 3rem);
+}
+
+.mind-pic {
+  margin: 0;
+  display: grid;
+  gap: 0.6rem;
+  grid-column: span 2;
+}
+
+.mind-pic .media {
+  aspect-ratio: 4 / 5;
+  border-radius: var(--r-media);
+}
+
+/* A loose editorial rhythm: every fourth/fifth picture goes wide. */
+.mind-pic--4,
+.mind-pic--5 {
+  grid-column: span 3;
+}
+
+.mind-pic--4 .media,
+.mind-pic--5 .media {
+  aspect-ratio: 3 / 2;
+}
+
+@media (max-width: 760px) {
+  .mind-pictures {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mind-pic,
+  .mind-pic--4,
+  .mind-pic--5 {
+    grid-column: span 1;
+  }
+
+  .mind-pic--5 {
+    grid-column: span 2;
+  }
+}
+
+/* ---------- Other ministries ---------- */
+.mind-others-list {
+  list-style: none;
+  margin: clamp(2rem, 5vw, 3.5rem) 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.mind-other {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 1.5rem;
+  padding: clamp(1.2rem, 3vw, 2rem) 0;
+  border-bottom: 1px solid var(--line);
+  transition: padding 0.5s var(--ease-out), color 0.3s;
+}
+
+.mind-other-name {
+  font-size: var(--step-4);
+  font-weight: 850;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.mind-other-tag {
+  color: var(--fg-soft);
+}
+
+.mind-other-arrow {
+  font-size: var(--step-2);
+  transition: transform 0.5s var(--ease-out);
+}
+
+.mind-other:hover,
+.mind-other:focus-visible {
+  padding-left: 1rem;
+  color: var(--accent);
+}
+
+.mind-other:hover .mind-other-arrow {
+  transform: rotate(45deg);
+}
+
+@media (max-width: 640px) {
+  .mind-other {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .mind-other-tag {
+    display: none;
+  }
+}
+
+/* ---------- CTA ---------- */
+.mind-cta-inner {
+  display: grid;
+  gap: 1.5rem;
+  justify-items: start;
+}
+
+.mind-cta-copy {
+  max-width: 36rem;
+  color: var(--fg-soft);
+}
+
+.mind-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  padding-top: 0.5rem;
+}
+
+/* ---------- States ---------- */
+.mind-skeleton {
+  min-height: 100svh;
+  padding: 7rem var(--gutter) var(--gutter);
+}
+
+.mind-skeleton-hero {
+  height: 100%;
+  min-height: 70svh;
+  border-radius: var(--r-media);
+  background: linear-gradient(100deg, var(--paper-2) 30%, #f7f5fa 50%, var(--paper-2) 70%);
+  background-size: 300% 100%;
+  animation: mind-shimmer 1.6s linear infinite;
+}
+
+@keyframes mind-shimmer {
+  to { background-position: -150% 0; }
+}
+
+.mind-nf-inner {
+  display: grid;
+  gap: 1.5rem;
+  justify-items: start;
+  min-height: 70svh;
+  align-content: center;
+}
+
+.mind-nf-copy {
+  color: var(--fg-soft);
+}
+
+.mind-nf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}

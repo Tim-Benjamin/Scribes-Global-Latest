@@ -1,0 +1,79 @@
+/* =========================================================
+   404 (prefix: nf-)
+   ========================================================= */
+.page-404 {
+  overflow-x: clip;
+}
+
+.nf {
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+}
+
+.nf-inner {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: 100svh;
+  padding-top: clamp(6rem, 14vh, 9rem);
+  padding-bottom: clamp(2rem, 6vh, 4rem);
+}
+
+.nf-code {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.02em;
+  margin: 0;
+  font-size: clamp(9rem, 36vw, 34rem);
+  font-weight: 900;
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+}
+
+.nf-slot {
+  display: inline-block;
+}
+
+.nf-float,
+.nf-glyph {
+  display: inline-block;
+  will-change: transform;
+}
+
+.nf-slot--0 .nf-glyph {
+  color: var(--ink);
+}
+
+.nf-slot--1 .nf-glyph {
+  font-style: italic;
+  font-weight: 300;
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-inline: 0.04em;
+}
+
+.nf-slot--2 .nf-glyph {
+  color: transparent;
+  -webkit-text-stroke: max(2px, 0.012em) var(--ink);
+}
+
+.nf-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.nf-title {
+  max-width: 14ch;
+  font-size: var(--step-4);
+  font-weight: 850;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}

@@ -23,6 +23,7 @@ import Media from "../pages/Media/Media";
 import InviteUs from "../pages/InviteUs/InviteUs";
 import Volunteer from "../pages/Volunteer/Volunteer";
 import NotFound from "../pages/NotFound";
+import RouteError from "../pages/RouteError";
 
 import AdminLogin from "../pages/Admin/AdminLogin";
 import AdminShell from "../pages/Admin/AdminShell";
@@ -56,6 +57,7 @@ function RootLayout() {
 export const router = createBrowserRouter([
     {
         element: <RootLayout />,
+        errorElement: <RouteError />,
         children: [
             {
                 path: "/",
@@ -141,10 +143,12 @@ export const router = createBrowserRouter([
     {
         path: "/admin/login",
         element: <AdminLogin />,
+        errorElement: <RouteError />,
     },
     {
         path: "/admin",
         element: <AdminShell />,
+        errorElement: <RouteError />,
         children: [
             {
                 index: true,

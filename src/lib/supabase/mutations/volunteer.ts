@@ -1,4 +1,4 @@
-import { supabase } from "../client";
+import { invokeFunction, toId } from "./invoke";
 
 /* =========================================================
    TYPES
@@ -6,103 +6,46 @@ import { supabase } from "../client";
 
 export type VolunteerApplicationPayload = {
   opportunity_id?: number | string | null;
-
   first_name: string;
-
   last_name: string;
-
   email: string;
-
   phone: string;
-
   availability: string;
-
   skills: string;
-
   motivation: string;
-
   chapter?: string;
-
   website?: string;
 };
 
 export type VolunteerApplicationResult = {
-  success?: boolean;
-
+  status?: string;
   message?: string;
-
-  error?: string;
 };
 
 /* =========================================================
-   APPLY
+   APPLY  →  supabase/functions/volunteer-apply
 ========================================================= */
 
-export async function applyVolunteer(
-  payload: VolunteerApplicationPayload,
-) {
-  const {
-    data,
-    error,
-  } =
-    await supabase.functions.invoke<VolunteerApplicationResult>(
-      "apply-volunteer",
-      {
-        body: {
-          opportunity_id:
-            payload.opportunity_id ??
-            null,
+export async function applyVolunteer(payload: VolunteerApplicationPayload) {
+  const opportunityId =
+    payload.opportunity_id === undefined || payload.opportunity_id === null || payload.opportunity_id === ""
+      ? null
+      : toId(payload.opportunity_id);
 
-          first_name:
-            payload.first_name.trim(),
-
-          last_name:
-            payload.last_name.trim(),
-
-          email:
-            payload.email
-              .trim()
-              .toLowerCase(),
-
-          phone:
-            payload.phone.trim(),
-
-          availability:
-            payload.availability.trim(),
-
-          skills:
-            payload.skills.trim(),
-
-          motivation:
-            payload.motivation.trim(),
-
-          chapter:
-            payload.chapter?.trim() ||
-            null,
-
-          website:
-            payload.website ?? "",
-        },
-      },
-    );
-
-  if (error) {
-    throw new Error(
-      error.message ||
-        "Unable to submit volunteer application.",
-    );
-  }
-
-  if (
-    data?.success === false ||
-    data?.error
-  ) {
-    throw new Error(
-      data.error ||
-        data.message ||
-        "Unable to submit volunteer application.",
-    );
-  }
-
-  return data;
+  return invokeFunction<VolunteerApplicationResult>(
+    "volunteer-apply",
+    {
+      opportunity_id: opportunityId,
+      first_name: payload.first_name.trim(),
+      last_name: payload.last_name.trim(),
+      email: payload.email.trim().toLowerCase(),
+      phone: payload.phone.trim(),
+      availability: payload.availability.trim(),
+      skills: payload.skills.trim(),
+      motivation: payload.motivation.trim(),
+      chapter: payload.chapter?.trim() || null,
+      website: payload.website ?? "",
+    },
+    "Unable to submit volunteer application.",
+  );
 }

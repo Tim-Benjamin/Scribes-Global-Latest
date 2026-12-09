@@ -1,81 +1,36 @@
-import { supabase } from "../client";
+import { invokeFunction, toId } from "./invoke";
 
 export type JoinChapterPayload = {
-  chapter_id:
-    number | string;
-
-  first_name:
-    string;
-
-  last_name:
-    string;
-
-  email:
-    string;
-
-  phone?:
-    string;
-
-  message?:
-    string;
-
-  website?:
-    string;
+  chapter_id: number | string;
+  first_name: string;
+  last_name: string;
+  email: string;
+  phone?: string;
+  message?: string;
+  website?: string;
 };
 
 export type JoinChapterResult = {
-  success?: boolean;
+  status?: string;
   message?: string;
-  error?: string;
 };
 
 /* =========================================================
-   JOIN CHAPTER
+   JOIN CHAPTER  →  supabase/functions/chapter-join-request
 ========================================================= */
 
-export async function joinChapter(
-  payload: JoinChapterPayload,
-) {
-  const {
-    data,
-    error,
-  } =
-    await supabase.functions.invoke<
-      JoinChapterResult
-    >("join-chapter", {
-      body: {
-        ...payload,
-
-        phone:
-          payload.phone?.trim() ||
-          null,
-
-        message:
-          payload.message?.trim() ||
-          null,
-
-        website:
-          payload.website ?? "",
-      },
-    });
-
-  if (error) {
-    throw new Error(
-      error.message ||
-        "Unable to submit your request.",
-    );
-  }
-
-  if (
-    data?.success === false ||
-    data?.error
-  ) {
-    throw new Error(
-      data.error ||
-        data.message ||
-        "Unable to submit your request.",
-    );
-  }
-
-  return data;
+export async function joinChapter(payload: JoinChapterPayload) {
+  return invokeFunction<JoinChapterResult>(
+    "chapter-join-request",
+    {
+      chapter_id: toId(payload.chapter_id),
+      first_name: payload.first_name.trim(),
+      last_name: payload.last_name.trim(),
+      email: payload.email.trim().toLowerCase(),
+      phone: payload.phone?.trim() || null,
+      message: payload.message?.trim() || null,
+      website: payload.website ?? "",
+    },
+    "Unable to submit your request.",
+  );
 }

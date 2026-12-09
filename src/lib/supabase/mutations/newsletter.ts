@@ -1,4 +1,4 @@
-import { supabase } from "../client";
+import { invokeFunction } from "./invoke";
 
 export type NewsletterSubscribePayload = {
   email: string;
@@ -6,32 +6,25 @@ export type NewsletterSubscribePayload = {
   website?: string; // honeypot — always sent empty by real visitors
 };
 
-type NewsletterSubscribeResponse = {
-  ok?: boolean;
+type NewsletterSubscribeResult = {
   status?: "pending" | "active";
   message?: string;
-  error?: { code: string; message: string; fields?: Record<string, string> };
 };
 
+/* =========================================================
+   SUBSCRIBE  →  supabase/functions/newsletter-subscribe
+========================================================= */
+
 export async function subscribeToNewsletter(payload: NewsletterSubscribePayload) {
-  const { data, error } = await supabase.functions.invoke<NewsletterSubscribeResponse>(
+  const data = await invokeFunction<NewsletterSubscribeResult>(
     "newsletter-subscribe",
     {
-      body: {
-        email: payload.email.trim().toLowerCase(),
-        name: payload.name?.trim() || undefined,
-        website: payload.website ?? "",
-      },
-    }
+      email: payload.email.trim().toLowerCase(),
+      name: payload.name?.trim() || undefined,
+      website: payload.website ?? "",
+    },
+    "Unable to subscribe right now. Please try again.",
   );
 
-  if (error) {
-    throw new Error(error.message || "Unable to subscribe right now. Please try again.");
-  }
-
-  if (data?.ok === false) {
-    throw new Error(data.error?.message || "Unable to subscribe right now. Please try again.");
-  }
-
-  return { status: data?.status ?? "active", message: data?.message ?? "Thanks for subscribing!" };
+  return { status: data.status ?? "active", message: data.message ?? "Thanks for subscribing!" };
 }

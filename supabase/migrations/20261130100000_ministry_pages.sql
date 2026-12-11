@@ -25,6 +25,18 @@ comment on column public.ministries.story          is 'Long-form text for the mi
 comment on column public.ministries.image          is 'Cover image: storage path in ministry-media, or an absolute URL.';
 comment on column public.ministries.hero_video_url is 'Optional hero loop: storage path in ministry-media, or an absolute URL.';
 
+-- Shared "touch updated_at" trigger function. Created here too so this
+-- migration doesn't depend on it already existing in the live database.
+create or replace function public.set_updated_at()
+returns trigger
+language plpgsql
+as $$
+begin
+  new.updated_at = now();
+  return new;
+end;
+$$;
+
 drop trigger if exists set_updated_at on public.ministries;
 create trigger set_updated_at before update on public.ministries
   for each row execute function public.set_updated_at();
@@ -34,6 +46,13 @@ drop policy if exists "public read" on public.ministries;
 create policy "public read" on public.ministries
   for select to anon, authenticated
   using (status = 'active' or (select public.is_admin()));
+
+-- Admins create, edit and delete ministries from the dashboard.
+drop policy if exists "admin manage" on public.ministries;
+create policy "admin manage" on public.ministries
+  for all to authenticated
+  using ((select public.is_admin()))
+  with check ((select public.is_admin()));
 
 -- 2. Gallery: images, uploaded videos and YouTube links per ministry ---------
 create table if not exists public.ministry_media (
@@ -98,22 +117,35 @@ create policy "ministry media admin list" on storage.objects
   using (bucket_id = 'ministry-media' and (select public.is_admin()));
 
 -- 4. Seed the three ministries with the copy already on the site -------------
+-- `slug` is NOT NULL with no default, so it must be listed (leaving it out
+-- made this whole migration fail and roll back). The three rows already
+-- exist from the old site, so on conflict fill in the new fields — but only
+-- for rows nobody has edited in the new admin yet (short_name still null).
 insert into public.ministries
-  (ministry_name, short_name, discipline, tagline, description, image, theme, sort_order, founded_on)
+  (ministry_name, slug, short_name, discipline, tagline, description, image, theme, sort_order, founded_on)
 values
-  ('Scribes Poetry', 'Poetry', 'Spoken Word / Poetry',
+  ('Scribes Poetry', 'scribes-poetry', 'Poetry', 'Spoken Word / Poetry',
    'Words shaped with truth. Voices carrying Christ.',
    'Established as the initial step in fulfilling our mission, spreading the gospel through poetry, spoken word and short stories. The first official meeting was held on May 22nd, 2017.',
    'https://static.wixstatic.com/media/521bf8_dda9d495fdf54dffaeb6b90d070166e7~mv2.jpg/v1/fill/w_966,h_644,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/521bf8_dda9d495fdf54dffaeb6b90d070166e7~mv2.jpg',
    'purple', 1, '2017-05-22'),
-  ('Scribes Worship', 'Worship', 'Music / Worship',
+  ('Scribes Worship', 'scribes-worship', 'Worship', 'Music / Worship',
    'Sound becomes surrender. Music becomes ministry.',
    'Overwhelmed by the gift of salvation found in Jesus, we have a heart for authentic worship — making room for believers to intimately fellowship with God through music and song.',
-   '/images/scribes-worship.jpg',
+   null,
    'cyan', 2, null),
-  ('Scribes Khoros', 'Khoros', 'Dance / Movement',
+  ('Scribes Khoros', 'scribes-khoros', 'Khoros', 'Dance / Movement',
    'Faith expressed beyond words through movement.',
    'Movement as a form of worship and expression interpreting Scripture. We seek to raise up a generation of worshippers who will dance before the Lord with all their hearts, souls and minds.',
-   '/images/scribes-khoros.jpg',
+   null,
    'magenta', 3, null)
-on conflict (slug) do nothing;
+on conflict (slug) do update
+  set short_name  = excluded.short_name,
+      discipline  = excluded.discipline,
+      tagline     = excluded.tagline,
+      description = excluded.description,
+      image       = coalesce(public.ministries.image, excluded.image),
+      theme       = excluded.theme,
+      sort_order  = excluded.sort_order,
+      founded_on  = coalesce(public.ministries.founded_on, excluded.founded_on)
+  where public.ministries.short_name is null;

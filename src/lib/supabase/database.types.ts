@@ -1063,6 +1063,83 @@ export type Database = {
           },
         ]
       }
+      moment_groups: {
+        Row: {
+          cover_path: string | null
+          created_at: string
+          expires_at: string
+          id: number
+          pinned: boolean
+          sort_order: number
+          title: string
+        }
+        Insert: {
+          cover_path?: string | null
+          created_at?: string
+          expires_at?: string
+          id?: never
+          pinned?: boolean
+          sort_order?: number
+          title: string
+        }
+        Update: {
+          cover_path?: string | null
+          created_at?: string
+          expires_at?: string
+          id?: never
+          pinned?: boolean
+          sort_order?: number
+          title?: string
+        }
+        Relationships: []
+      }
+      moment_items: {
+        Row: {
+          background: string | null
+          body: string | null
+          caption: string | null
+          created_at: string
+          group_id: number
+          id: number
+          kind: string
+          sort_order: number
+          url: string | null
+          view_count: number
+        }
+        Insert: {
+          background?: string | null
+          body?: string | null
+          caption?: string | null
+          created_at?: string
+          group_id: number
+          id?: never
+          kind: string
+          sort_order?: number
+          url?: string | null
+          view_count?: number
+        }
+        Update: {
+          background?: string | null
+          body?: string | null
+          caption?: string | null
+          created_at?: string
+          group_id?: number
+          id?: never
+          kind?: string
+          sort_order?: number
+          url?: string | null
+          view_count?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "moment_items_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "moment_groups"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       newsletter_emails: {
         Row: {
           email: string | null
@@ -1141,6 +1218,33 @@ export type Database = {
           status?: string
           unsubscribe_token?: string | null
           updated_at?: string
+        }
+        Relationships: []
+      }
+      page_media: {
+        Row: {
+          key: string
+          kind: string
+          overlay: number
+          poster: string | null
+          updated_at: string
+          url: string
+        }
+        Insert: {
+          key: string
+          kind: string
+          overlay?: number
+          poster?: string | null
+          updated_at?: string
+          url: string
+        }
+        Update: {
+          key?: string
+          kind?: string
+          overlay?: number
+          poster?: string | null
+          updated_at?: string
+          url?: string
         }
         Relationships: []
       }
@@ -1894,6 +1998,7 @@ export type Database = {
       }
       increment_post_views: { Args: { p_post_id: number }; Returns: undefined }
       is_admin: { Args: never; Returns: boolean }
+      record_moment_view: { Args: { p_item_id: number }; Returns: undefined }
       is_staff: { Args: never; Returns: boolean }
       refresh_event_statuses: { Args: never; Returns: undefined }
     }

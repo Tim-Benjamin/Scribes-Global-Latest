@@ -10,6 +10,7 @@ import ImageUploader from "../../components/ImageUploader";
 import ConfirmDialog from "../../components/ConfirmDialog";
 import { getYouTubeId, getYouTubeThumbnail } from "../../../../lib/supabase/youtube";
 import type { Database } from "../../../../lib/supabase/database.types";
+import { adminErrorMessage } from "../../lib/errors";
 
 type ActiveStatus = Database["public"]["Enums"]["active_status"];
 type MediaRow = Database["public"]["Tables"]["ministry_media"]["Row"];
@@ -151,7 +152,7 @@ export default function MinistryForm() {
         showToast("Ministry saved.", "good");
       }
     } catch (e) {
-      const message = e instanceof Error ? e.message : "Could not save this ministry.";
+      const message = adminErrorMessage(e, "Could not save this ministry.");
       setError(message.includes("ministries_slug_key") ? "Another ministry already uses this slug." : message);
     } finally {
       setSaving(false);
@@ -403,7 +404,7 @@ function MinistryMediaManager({
       await insertItems(paths.map((url) => ({ kind, url })));
       showToast(kind === "image" ? "Photos added." : "Video added.", "good");
     } catch (e) {
-      showToast(e instanceof Error ? e.message : "Upload failed.", "bad");
+      showToast(adminErrorMessage(e, "Upload failed."), "bad");
     } finally {
       setBusy(null);
     }
@@ -421,7 +422,7 @@ function MinistryMediaManager({
       setYoutube("");
       showToast("YouTube video added.", "good");
     } catch (err) {
-      showToast(err instanceof Error ? err.message : "Could not add the video.", "bad");
+      showToast(adminErrorMessage(err, "Could not add the video."), "bad");
     } finally {
       setBusy(null);
     }

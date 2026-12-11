@@ -10,6 +10,7 @@ import GalleryUploader from "../../components/GalleryUploader";
 import ConfirmDialog from "../../components/ConfirmDialog";
 import LocationMap from "../../../../components/common/LocationMap";
 import type { Database } from "../../../../lib/supabase/database.types";
+import { adminErrorMessage } from "../../lib/errors";
 
 type ChapterStatus = Database["public"]["Enums"]["chapter_status"];
 type LeaderOption = { id: string; first_name: string; last_name: string };
@@ -183,7 +184,7 @@ export default function ChapterForm() {
         showToast("Chapter saved.", "good");
       }
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Could not save this chapter.");
+      setError(adminErrorMessage(e, "Could not save this chapter."));
     } finally {
       setSaving(false);
     }
@@ -320,14 +321,28 @@ export default function ChapterForm() {
               </select>
             </FormField>
 
-            <label className="admin-checkbox">
-              <input
-                type="checkbox"
-                checked={form.isCampus}
-                onChange={(e) => setForm((f) => ({ ...f, isCampus: e.target.checked }))}
-              />
-              Campus chapter
-            </label>
+            <FormField
+              label="Chapter type"
+              hint={form.isCampus ? "Meets on a university campus." : "A city or country chapter outside a campus — shown as “International” on the site."}
+            >
+              <div className="admin-pill-group" role="radiogroup" aria-label="Chapter type">
+                {([
+                  [true, "Campus"],
+                  [false, "International"],
+                ] as const).map(([value, label]) => (
+                  <button
+                    key={label}
+                    type="button"
+                    role="radio"
+                    aria-checked={form.isCampus === value}
+                    className={`admin-pill${form.isCampus === value ? " admin-pill--active" : ""}`}
+                    onClick={() => setForm((f) => ({ ...f, isCampus: value }))}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            </FormField>
 
             {form.isCampus && (
               <FormField label="Campus / university">

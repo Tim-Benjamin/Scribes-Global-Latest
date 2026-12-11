@@ -4,7 +4,7 @@
  * the previous /project-move page. Nothing here is new ministry copy.
  */
 
-export const MOVE_DONATION_URL = "https://donate.changoapp.com/campaign/6728c4e07586d";
+export const MOVE_DONATION_URL = "https://donate.changoapp.com/group/099600BE-F51C-43F6-BC5A-BFD39D1656F5/campaign/6728c4e07586d";
 
 export const MOVE_VIDEO = {
   embedUrl: "https://www.youtube.com/embed/r7ou9YEnv44?rel=0&modestbranding=1&color=white",
@@ -102,7 +102,7 @@ export const MOVE_ANNOUNCEMENT = {
       { text: " to strengthen our meetings and outreach activities." },
     ],
     [
-      { text: "April is soon ending and we want to remind all about our " },
+      { text: "We want to remind all about our " },
       { text: "monthly giving", strong: true },
       { text: " towards our project. Give any seed to support the ministry." },
     ],

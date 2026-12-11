@@ -5,7 +5,7 @@ import { gsap } from "../../fx/gsap";
 import { useGsap } from "../../fx/useGsap";
 import Badge from "../../fx/Badge";
 import { useMotionEngine } from "../motion/motion-context";
-import { BrandMark } from "./Navbar";
+import Logo from "./Logo";
 import { SITE } from "../../content/site";
 
 const COLUMNS = [
@@ -101,8 +101,7 @@ export default function Footer() {
         <div className="ft-grid">
           <div className="ft-about">
             <Link to="/" className="ft-brand">
-              <BrandMark />
-              <span>{SITE_NAME}</span>
+              <Logo variant="full" className="ft-logo" label={SITE_NAME} />
             </Link>
             <p>Creative Arts Ministry</p>
             <address className="ft-contact">

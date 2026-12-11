@@ -16,6 +16,7 @@ export type EdgeFunctionName =
   | "newsletter-unsubscribe"
   | "confirm-subscription"
   | "media-submit"
+  | "media-upload-url"
   | "media-upload-notify"
   | "like-post"
   | "add-comment"

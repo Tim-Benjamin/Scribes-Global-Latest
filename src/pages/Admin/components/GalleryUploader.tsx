@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { publicUrl, uploadPublicFile, type PublicBucket } from "../lib/storage";
+import { adminErrorMessage } from "../lib/errors";
 
 export default function GalleryUploader({
   bucket,
@@ -26,7 +27,7 @@ export default function GalleryUploader({
       }
       onChange([...value, ...uploaded]);
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Upload failed.");
+      setError(adminErrorMessage(e, "Upload failed."));
     } finally {
       setUploading(false);
     }

@@ -159,7 +159,7 @@ export default function ChapterCard({
               {
                 chapter.is_campus
                   ? "Campus Chapter"
-                  : "Chapter"
+                  : "International Chapter"
               }
             </span>
           </div>

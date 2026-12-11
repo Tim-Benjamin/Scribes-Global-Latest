@@ -1,6 +1,8 @@
 import { useRef, type CSSProperties } from "react";
 import { ImageTrail, Section, Split, gsap, isTouchDevice, onPageReady, useGsap } from "../../../fx";
 import { MEDIA_HERO } from "../../../content/media";
+import Backdrop from "../../../components/media/Backdrop";
+import type { Backdrop as BackdropData } from "../../../lib/supabase/queries/pageMedia";
 
 /** Resting spots for the touch collage (percent of the hero). */
 const DRIFT = [
@@ -19,7 +21,9 @@ const DRIFT = [
  * arrival a short scripted sweep drops the first photos so the
  * effect explains itself. Touch screens get a slow drifting collage.
  */
-export default function MediaHero({ images }: { images: string[] }) {
+export default function MediaHero({ images, backdrop }: { images: string[]; backdrop?: BackdropData | null }) {
+  // With an admin-chosen photo/video, it fills the hero and the photo trail steps aside.
+  const trail = backdrop ? [] : images;
   const ref = useRef<HTMLElement>(null);
 
   useGsap(({ reduced, scope }) => {
@@ -34,7 +38,7 @@ export default function MediaHero({ images }: { images: string[] }) {
     const stop = onPageReady(() => {
       gsap.to(fades, { opacity: 1, y: 0, stagger: 0.08, duration: 1, delay: 0.7 });
       // Scripted sweep: synthetic pointer moves along a lazy S-curve.
-      if (area && images.length && !isTouchDevice()) {
+      if (area && trail.length && !isTouchDevice()) {
         const p = { t: 0 };
         sweep = gsap.to(p, {
           t: 1,
@@ -81,12 +85,13 @@ export default function MediaHero({ images }: { images: string[] }) {
       sweep?.kill();
       if (onMove) scope.removeEventListener("pointermove", onMove);
     };
-  }, [images.length], ref);
+  }, [trail.length], ref);
 
   return (
-    <Section ref={ref} theme="paper" flush className="md-hero" ariaLabelledby="md-title">
-      <ImageTrail images={images} className="md-trail" threshold={70}>
-        {images.length ? (
+    <Section ref={ref} theme={backdrop ? "night" : "paper"} flush className={`md-hero${backdrop ? " md-hero--media" : ""}`} ariaLabelledby="md-title">
+      {backdrop ? <Backdrop media={backdrop} className="md-hero-bg" /> : null}
+      <ImageTrail images={trail} className="md-trail" threshold={70}>
+        {trail.length ? (
           <div className="md-drift" aria-hidden="true">
             {DRIFT.map((spot, i) => (
               <span
@@ -94,7 +99,7 @@ export default function MediaHero({ images }: { images: string[] }) {
                 className="md-drift-img"
                 style={{ "--x": `${spot.x}%`, "--y": `${spot.y}%`, "--r": `${spot.r}deg`, "--i": i } as CSSProperties}
               >
-                <img src={images[i % images.length]} alt="" loading="lazy" />
+                <img src={trail[i % trail.length]} alt="" loading="lazy" />
               </span>
             ))}
           </div>
@@ -112,7 +117,12 @@ export default function MediaHero({ images }: { images: string[] }) {
           </div>
 
           <div className="md-hero-foot">
-            <p className="md-hero-intro t-lead md-fade">{MEDIA_HERO.intro}</p>
+            <div className="md-hero-intro-wrap md-fade">
+              <p className="md-hero-intro t-lead">{MEDIA_HERO.intro}</p>
+              <a className="md-hero-share" href="#share">
+                <span aria-hidden="true">✦</span> {MEDIA_HERO.share}
+              </a>
+            </div>
             <span className="md-hero-hint md-fade" aria-hidden="true">
               <span className="md-hero-hint-dot" />
             </span>

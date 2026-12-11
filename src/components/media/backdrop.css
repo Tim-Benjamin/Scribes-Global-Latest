@@ -1,0 +1,45 @@
+/* Full-bleed background media (prefix: bd-) */
+.bd {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+  pointer-events: none;
+}
+.bd.is-active { opacity: 1; }
+
+.bd-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.bd.is-active .bd-media { animation: bd-zoom 14s ease-out both; }
+
+/* YouTube can't object-fit: oversize a 16:9 frame so it always covers,
+   which also pushes YouTube's own chrome out of view. */
+.bd-yt {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, 177.78vh);
+  height: max(100%, 56.25vw);
+  translate: -50% -50%;
+  scale: 1.2;
+}
+.bd-yt iframe { width: 100%; height: 100%; border: 0; }
+
+.bd-shade {
+  position: absolute;
+  inset: 0;
+  background: rgba(18, 6, 31, var(--bd-overlay, 0.55));
+}
+
+@keyframes bd-zoom { from { transform: scale(1.08); } to { transform: scale(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .bd { transition: none; }
+  .bd.is-active .bd-media { animation: none; }
+}

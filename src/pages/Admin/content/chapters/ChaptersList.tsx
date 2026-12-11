@@ -64,7 +64,15 @@ export default function ChaptersList() {
       ),
     },
     { key: "location", label: "Location", render: (r) => r.location },
-    { key: "is_campus", label: "Campus chapter", render: (r) => (r.is_campus ? "Yes" : "No") },
+    {
+      key: "is_campus",
+      label: "Type",
+      render: (r) => (
+        <span className={`admin-badge ${r.is_campus ? "admin-badge--good" : "admin-badge--neutral"}`}>
+          {r.is_campus ? "Campus" : "International"}
+        </span>
+      ),
+    },
   ];
 
   return (

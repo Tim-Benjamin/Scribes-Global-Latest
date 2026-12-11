@@ -22,7 +22,7 @@ import {
 } from "../../src/content/project-move";
 import { VOLUNTEER_HERO, VOLUNTEER_PURPOSE, VOLUNTEER_FINAL } from "../../src/content/volunteer";
 import { INVITE_HERO, INVITE_STEPS, INVITE_INTRO, EVENT_TYPES, PERFORMANCE_TYPES, INVITE_FINAL } from "../../src/content/invite-us";
-import { EVENTS_HERO, EVENTS_CTA } from "../../src/content/events";
+import { EVENTS_HERO, EVENTS_CTA, SIGNATURE_EVENTS } from "../../src/content/events";
 import { CHAPTERS_HERO, CHAPTERS_CTA } from "../../src/content/chapters";
 import { MEDIA_HERO } from "../../src/content/media";
 import { BLOG_INDEX } from "../../src/content/blog";
@@ -361,7 +361,13 @@ export function staticPages(): PageDoc[] {
       lead: EVENTS_HERO.intro,
       priority: 0.8,
       changefreq: "daily",
-      blocks: [{ paragraphs: [EVENTS_CTA.copy] }],
+      blocks: [
+        ...SIGNATURE_EVENTS.map((e) => ({
+          heading: `${e.title} — ${e.label} (${e.timing})`,
+          paragraphs: [e.description],
+        })),
+        { paragraphs: [EVENTS_CTA.copy] },
+      ],
     },
     {
       path: "/chapters",
@@ -536,7 +542,7 @@ export function dataPages(data: Data): PageDoc[] {
       title: `${c.name} — ${SITE.name} chapter`,
       description: clip(c.description || `${c.name}, a ${SITE.name} chapter in ${c.location}.`),
       h1: c.name,
-      lead: [c.is_campus ? `Campus chapter${c.campus_university ? ` at ${c.campus_university}` : ""}` : "Community chapter", c.location].filter(Boolean).join(" · "),
+      lead: [c.is_campus ? `Campus chapter${c.campus_university ? ` at ${c.campus_university}` : ""}` : "International chapter", c.location].filter(Boolean).join(" · "),
       priority: 0.6,
       changefreq: "monthly",
       parent: { name: "Chapters", path: "/chapters" },

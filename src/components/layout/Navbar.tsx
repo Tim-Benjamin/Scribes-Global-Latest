@@ -7,17 +7,10 @@ import { NAVIGATION_ITEMS, SITE_NAME } from "../../lib/constants";
 import { useHaptics } from "../../hooks/useHaptics";
 import GradientField from "../../fx/GradientField";
 import Magnetic from "../../fx/Magnetic";
+import Logo from "./Logo";
 
 const QUICK = ["/about", "/chapters", "/events", "/media"];
 const TAGLINE = ["Faith", "Creativity", "Purpose", "Community"];
-
-export function BrandMark({ className }: { className?: string }) {
-  return (
-    <span className={`brandmark ${className ?? ""}`} aria-hidden="true">
-      <i /><i /><i />
-    </span>
-  );
-}
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
@@ -142,8 +135,7 @@ export default function Navbar() {
 
       <header ref={barRef} className={`nav ${open ? "is-menu" : ""}`}>
         <Link to="/" className="nav-brand" aria-label={`${SITE_NAME} home`} data-cursor="Home">
-          <BrandMark />
-          <span className="nav-brand-word">{SITE_NAME}</span>
+          <Logo className="nav-logo" label={SITE_NAME} />
         </Link>
 
         <nav className="nav-quick" aria-label="Primary">

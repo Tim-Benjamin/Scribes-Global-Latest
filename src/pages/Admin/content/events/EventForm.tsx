@@ -11,6 +11,7 @@ import GalleryUploader from "../../components/GalleryUploader";
 import ConfirmDialog from "../../components/ConfirmDialog";
 import LocationMap from "../../../../components/common/LocationMap";
 import type { Database } from "../../../../lib/supabase/database.types";
+import { adminErrorMessage } from "../../lib/errors";
 
 type EventStatus = Database["public"]["Enums"]["event_status"];
 type EventType = Database["public"]["Enums"]["event_type"];
@@ -211,7 +212,7 @@ export default function EventForm() {
         showToast("Event saved.", "good");
       }
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Could not save this event.");
+      setError(adminErrorMessage(e, "Could not save this event."));
     } finally {
       setSaving(false);
     }

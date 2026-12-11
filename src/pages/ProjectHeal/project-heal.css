@@ -60,6 +60,18 @@
   min-height: 0;
   line-height: 1;
   letter-spacing: 0;
+  /* Breathing room above "Help Educate And Love". */
+  padding-bottom: clamp(1rem, 3vh, 2rem);
+  /* Lets .heal-row size itself to the height this row actually gets. */
+  container-type: size;
+}
+
+/* Desktop: sit the title just above the copy so the letters get all the
+   height there is, with a fixed gap instead of overlapping. */
+@media (min-width: 900px) {
+  .heal-hero-title {
+    justify-content: flex-end;
+  }
 }
 
 .heal-hero-project {
@@ -74,7 +86,11 @@
 .heal-row {
   display: flex;
   align-items: flex-end;
-  font-size: min(25vw, 44svh);
+  /* Never taller than the space left between the header and the copy
+     below (100cqh = this title box; minus "PROJECT", the gap and the
+     bottom padding), so the letters can't run into the text on short
+     or zoomed desktop screens. */
+  font-size: min(25vw, 44svh, calc((100cqh - var(--step-2) * 1.2 - clamp(0.4rem, 1.5vh, 1rem) - clamp(1rem, 3vh, 2rem)) / 0.93));
   font-weight: 900;
   letter-spacing: -0.05em;
   white-space: nowrap;

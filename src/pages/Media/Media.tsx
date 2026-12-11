@@ -9,6 +9,10 @@ import MediaFeatured from "./sections/MediaFeatured";
 import MediaArchive from "./sections/MediaArchive";
 import MediaYouTube from "./sections/MediaYouTube";
 import MediaSocial from "./sections/MediaSocial";
+import MediaShare from "./sections/MediaShare";
+import { MomentsRow } from "../../components/moments/Moments";
+import { usePageMedia } from "../../hooks/usePageMedia";
+import { PAGE_MEDIA_KEYS } from "../../lib/supabase/queries/pageMedia";
 import "./media.css";
 
 export default function Media() {
@@ -19,12 +23,12 @@ export default function Media() {
     youtube,
     instagram,
     tiktok,
-    stats,
     loading,
     error,
     refetch,
   } = useMediaPage();
 
+  const { backdrops } = usePageMedia([PAGE_MEDIA_KEYS.mediaHero]);
   const [activeVideo, setActiveVideo] = useState<{ url: string; title: string } | null>(null);
   const closeVideo = useCallback(() => setActiveVideo(null), []);
   const playVideo = useCallback((url: string, title: string) => setActiveVideo({ url, title }), []);
@@ -34,8 +38,7 @@ export default function Media() {
     featuredVideo ||
     youtube.length > 0 ||
     instagram.length > 0 ||
-    tiktok.length > 0 ||
-    stats.length > 0;
+    tiktok.length > 0;
 
   const featuredEmbed = featuredVideo ? getYouTubeEmbedUrl(featuredVideo.video_id) : null;
   const featuredThumbnail = featuredVideo ? getYouTubeThumbnail(featuredVideo.video_id) : null;
@@ -56,7 +59,9 @@ export default function Media() {
 
   return (
     <div className="page-media">
-      <MediaHero images={trailImages} />
+      <MediaHero images={trailImages} backdrop={backdrops[PAGE_MEDIA_KEYS.mediaHero] ?? null} />
+
+      <MomentsRow />
 
       {hashtags.length > 0 ? (
         <Section theme="paper" flush className="md-tags" ariaLabel="Hashtags">
@@ -134,9 +139,12 @@ export default function Media() {
 
           {youtube.length > 0 ? <MediaYouTube videos={youtube} onPlay={playVideo} /> : null}
 
-          <MediaSocial stats={stats} instagram={instagram} tiktok={tiktok} />
+          <MediaSocial instagram={instagram} tiktok={tiktok} />
         </>
       ) : null}
+
+      {/* Always available — even before anything has been published. */}
+      {!loading ? <MediaShare /> : null}
 
       <VideoModal embedUrl={activeVideo?.url ?? null} title={activeVideo?.title ?? MEDIA_MODAL.videoTitle} onClose={closeVideo} />
     </div>

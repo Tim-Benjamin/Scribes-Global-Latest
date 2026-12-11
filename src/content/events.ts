@@ -20,6 +20,108 @@ export const EVENTS_HERO = {
   scrollCue: "Explore gatherings",
 };
 
+/* =========================================================
+   SIGNATURE EVENTS — the four gatherings that shape the Scribes year.
+   Shown in the Events hero ("A year with Scribes"). The words are edited
+   here; each event's background image or video is chosen in the admin
+   (Admin → Events hero).
+
+   `months` are 1-12 and place the event on the hero's year timeline.
+   `match` words find this event's real dates in the Events list (admin):
+   any event whose title contains one of them (case, dots and spaces
+   ignored) is shown under "See upcoming dates".
+========================================================= */
+
+export type SignatureEvent = {
+  id: string;
+  label: string;
+  timing: string;
+  title: string;
+  description: string;
+  tags: string[];
+  months: number[];
+  /** Day of the month when it's fixed (Exhale: 6 March). */
+  day?: number;
+  match: string[];
+  accent: "magenta" | "cyan" | "purple";
+  rhythm: string;
+};
+
+export const SIGNATURE_EVENTS: SignatureEvent[] = [
+  {
+    id: "rekindle",
+    label: "Intimate Worship",
+    timing: "January",
+    title: "Rekindle",
+    description:
+      "An intimate worship experience reigniting dwindled fire at the start of each year — intentional worship where the spontaneous happens.",
+    tags: ["Worship Night", "New Year", "Revival"],
+    months: [1],
+    match: ["rekindle"],
+    accent: "magenta",
+    rhythm: "Every January",
+  },
+  {
+    id: "exhale",
+    label: "Commemorative Event",
+    timing: "March 6",
+    title: "Exhale",
+    description:
+      "Commemorating Ghana's Independence Day — speaking on freedom in Christ and shining light on mental health, climaxed with music and testimonies.",
+    tags: ["Independence Day", "Mental Health", "Music"],
+    months: [3],
+    day: 6,
+    match: ["exhale"],
+    accent: "cyan",
+    rhythm: "Every 6 March",
+  },
+  {
+    id: "truth",
+    label: "Tri-Annual Bible Study",
+    timing: "Mar / Jul / Nov",
+    title: "T.R.U.T.H",
+    description:
+      "Take it. Read it. Understand it. Teach it. Heed it. — a tri-annual Bible feast deepening knowledge of the Word, open to all chapters.",
+    tags: ["Bible Study", "Open to All", "3x a Year"],
+    months: [3, 7, 11],
+    match: ["truth"],
+    accent: "purple",
+    rhythm: "March, July & November",
+  },
+  {
+    id: "sos",
+    label: "Annual Initiative",
+    timing: "September",
+    title: "Scripts on Scrolls",
+    description:
+      "An annual gathering in Accra, Ghana — harbouring young talent and propagating the gospel through poetry, spoken word, and worship.",
+    tags: ["Poetry", "Spoken Word", "Worship"],
+    months: [9],
+    match: ["scripts on scrolls", "sos"],
+    accent: "magenta",
+    rhythm: "Every September",
+  },
+];
+
+export const EVENTS_SIGNATURE = {
+  kicker: "A year with Scribes",
+  intro: "Four gatherings shape our year.",
+  nextUp: "Next up",
+  datesButton: "See upcoming dates",
+  datesTitle: "Upcoming dates",
+  datesEmpty: "Dates announced soon.",
+  datesMore: "Details",
+  close: "Close",
+  prev: "Previous event",
+  next: "Next event",
+  pause: "Pause slideshow",
+  play: "Play slideshow",
+  months: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+  statUpcoming: "upcoming",
+  statTotal: "events",
+  explore: "Explore all events",
+};
+
 export const EVENTS_FEATURED = {
   kicker: "Featured Event",
   title: "Next\nexperience.",

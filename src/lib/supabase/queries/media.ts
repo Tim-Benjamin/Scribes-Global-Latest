@@ -5,8 +5,17 @@ import type { Database } from "../database.types";
    TYPES
 ========================================================= */
 
-export type MediaContent =
-  Database["public"]["Tables"]["media_content"]["Row"];
+/**
+ * Approved creative work as visitors see it. Read from the
+ * media_content_public VIEW (approved rows only, no submitter emails) —
+ * the media_content table itself is private to admins.
+ */
+type MediaContentPublicRow = Database["public"]["Views"]["media_content_public"]["Row"];
+export type MediaContent = Omit<MediaContentPublicRow, "id" | "title" | "media_type"> & {
+  id: number;
+  title: string;
+  media_type: NonNullable<MediaContentPublicRow["media_type"]>;
+};
 
 export type MediaFeaturedVideo =
   Database["public"]["Tables"]["media_featured_video"]["Row"];
@@ -31,10 +40,9 @@ export type SocialStat =
 ========================================================= */
 
 export async function getMediaContent() {
-  return supabase
-    .from("media_content")
+  const result = await supabase
+    .from("media_content_public")
     .select("*")
-    .eq("status", "approved")
     .order("featured", {
       ascending: false,
     })
@@ -44,6 +52,10 @@ export async function getMediaContent() {
     .order("created_at", {
       ascending: false,
     });
+  const data = (result.data ?? []).filter(
+    (row): row is MediaContent => row.id !== null && row.title !== null && row.media_type !== null,
+  );
+  return { ...result, data };
 }
 
 /* =========================================================

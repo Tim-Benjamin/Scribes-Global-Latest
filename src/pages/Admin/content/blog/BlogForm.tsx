@@ -10,6 +10,7 @@ import ImageUploader from "../../components/ImageUploader";
 import GalleryUploader from "../../components/GalleryUploader";
 import ConfirmDialog from "../../components/ConfirmDialog";
 import type { Database } from "../../../../lib/supabase/database.types";
+import { adminErrorMessage } from "../../lib/errors";
 
 type BlogStatus = Database["public"]["Enums"]["blog_status"];
 
@@ -166,7 +167,7 @@ export default function BlogForm() {
         showToast("Post saved.", "good");
       }
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Could not save this post.");
+      setError(adminErrorMessage(e, "Could not save this post."));
     } finally {
       setSaving(false);
     }

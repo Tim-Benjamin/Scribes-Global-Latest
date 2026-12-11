@@ -8,6 +8,7 @@ import PageHeader from "../../components/PageHeader";
 import FormField from "../../components/FormField";
 import ConfirmDialog from "../../components/ConfirmDialog";
 import type { Database } from "../../../../lib/supabase/database.types";
+import { adminErrorMessage } from "../../lib/errors";
 
 type VideoStatus = Database["public"]["Enums"]["active_status"];
 
@@ -119,7 +120,7 @@ export default function VideoForm() {
         showToast("Video saved.", "good");
       }
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Could not save this video.");
+      setError(adminErrorMessage(e, "Could not save this video."));
     } finally {
       setSaving(false);
     }

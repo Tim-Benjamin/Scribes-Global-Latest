@@ -44,6 +44,9 @@ import ChapterForm from "../pages/Admin/content/chapters/ChapterForm";
 import VideosList from "../pages/Admin/content/videos/VideosList";
 import MinistriesList from "../pages/Admin/content/ministries/MinistriesList";
 import MinistryForm from "../pages/Admin/content/ministries/MinistryForm";
+import MediaPageSettings from "../pages/Admin/content/media/MediaPageSettings";
+import EventsHeroSettings from "../pages/Admin/content/events/EventsHeroSettings";
+import MomentsAdmin from "../pages/Admin/content/moments/MomentsAdmin";
 import VideoForm from "../pages/Admin/content/videos/VideoForm";
 
 function RootLayout() {
@@ -253,6 +256,30 @@ export const router = createBrowserRouter([
             // Homepage videos are ordinary homepage content, not a
             // moderation/admin-tier resource — staff-level access, same as
             // blog posts and events.
+            {
+                path: "moments",
+                element: (
+                    <RequireRole role="admin">
+                        <MomentsAdmin />
+                    </RequireRole>
+                ),
+            },
+            {
+                path: "events-hero",
+                element: (
+                    <RequireRole role="admin">
+                        <EventsHeroSettings />
+                    </RequireRole>
+                ),
+            },
+            {
+                path: "media-page",
+                element: (
+                    <RequireRole role="admin">
+                        <MediaPageSettings />
+                    </RequireRole>
+                ),
+            },
             {
                 path: "videos",
                 element: <VideosList />,

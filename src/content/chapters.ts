@@ -33,9 +33,10 @@ export const CHAPTERS_LIST = {
   title: "Where we gather.",
   filterLabel: "Explore",
   filterAria: "Filter chapters",
-  filters: { all: "All", campus: "Campus", community: "Community" },
+  filters: { all: "All", campus: "Campus", international: "International" },
   campusBadge: "Campus Chapter",
-  chapterBadge: "Chapter",
+  /** Chapters that aren't on a university campus (cities and countries). */
+  chapterBadge: "International Chapter",
   meeting: "Meeting",
   noMatch: "No chapters match this filter.",
   loadingAria: "Loading chapters",
@@ -73,7 +74,7 @@ export const CHAPTERS_CTA = {
 export const CHAPTER_HERO = {
   back: "Chapters",
   campusBadge: "Campus Chapter",
-  chapterBadge: "Scribes Chapter",
+  chapterBadge: "International Chapter",
   values: ["Community", "Creativity", "Faith"],
   scroll: "Scroll",
 };

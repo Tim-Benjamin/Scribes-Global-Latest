@@ -7,6 +7,7 @@ import HomeStories from "./sections/HomeStories";
 import HomeVideos from "./sections/HomeVideos";
 import HomeNewsletter from "./sections/HomeNewsletter";
 import HomeSocial from "./sections/HomeSocial";
+import { MomentsBubble } from "../../components/moments/Moments";
 import "./home.css";
 
 export default function Home() {
@@ -15,6 +16,7 @@ export default function Home() {
   return (
     <div className="home">
       <HomeHero settings={home.settings.data} />
+      <MomentsBubble />
       <HomeBands />
       <HomeAbout />
       <HomeEvents

@@ -1,120 +1,97 @@
-import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { supabase } from "../../lib/supabase/client";
+import AdminIcon, { type AdminIconName } from "./components/AdminIcon";
 import { useAdminAuth } from "./lib/useAdminAuth";
+import { useAttentionCounts, type AttentionCounts } from "./lib/useAttentionCounts";
 
-type Counts = {
-  comments: number | null;
-  media: number | null;
-  prayer: number | null;
-  chapterJoin: number | null;
-  volunteer: number | null;
-  invitations: number | null;
-};
-
-const TILES: {
-  key: keyof Counts;
-  label: string;
+const QUEUES: {
+  key: keyof AttentionCounts;
+  one: string;
+  many: string;
   to: string;
+  icon: AdminIconName;
   role: "staff" | "admin";
 }[] = [
-  { key: "comments", label: "Comments awaiting review", to: "/admin/comments", role: "staff" },
-  { key: "media", label: "Media submissions awaiting review", to: "/admin/media", role: "staff" },
-  { key: "prayer", label: "Prayer requests awaiting review", to: "/admin/prayer-requests", role: "admin" },
-  {
-    key: "chapterJoin",
-    label: "Chapter join requests pending",
-    to: "/admin/chapter-join-requests",
-    role: "admin",
-  },
-  {
-    key: "volunteer",
-    label: "Volunteer applications pending",
-    to: "/admin/volunteer-applications",
-    role: "admin",
-  },
-  { key: "invitations", label: "Open invitation requests", to: "/admin/invitations", role: "admin" },
+  { key: "media", one: "creative submission to review", many: "creative submissions to review", to: "/admin/media", icon: "media", role: "staff" },
+  { key: "comments", one: "comment to moderate", many: "comments to moderate", to: "/admin/comments", icon: "comments", role: "staff" },
+  { key: "prayer", one: "prayer request to review", many: "prayer requests to review", to: "/admin/prayer-requests", icon: "prayer", role: "admin" },
+  { key: "chapterJoin", one: "person asking to join a chapter", many: "people asking to join a chapter", to: "/admin/chapter-join-requests", icon: "join", role: "admin" },
+  { key: "volunteer", one: "volunteer application", many: "volunteer applications", to: "/admin/volunteer-applications", icon: "volunteer", role: "admin" },
+  { key: "invitations", one: "invitation to respond to", many: "invitations to respond to", to: "/admin/invitations", icon: "invitations", role: "admin" },
 ];
+
+const SHORTCUTS: { to: string; label: string; icon: AdminIconName; role: "staff" | "admin" }[] = [
+  { to: "/admin/moments", label: "Post a Moment", icon: "moments", role: "admin" },
+  { to: "/admin/events/new", label: "Add an event", icon: "events", role: "staff" },
+  { to: "/admin/blog/new", label: "Write a blog post", icon: "blog", role: "staff" },
+  { to: "/admin/media-page", label: "Update the Media page", icon: "mediaPage", role: "admin" },
+  { to: "/admin/ministries", label: "Edit ministry pages", icon: "ministries", role: "admin" },
+  { to: "/admin/chapters", label: "Manage chapters", icon: "chapters", role: "admin" },
+  { to: "/admin/videos", label: "Homepage videos", icon: "videos", role: "staff" },
+];
+
+function greeting(now = new Date()) {
+  const h = now.getHours();
+  if (h < 12) return "Good morning";
+  if (h < 17) return "Good afternoon";
+  return "Good evening";
+}
 
 export default function AdminHome() {
   const { profile, isAdmin } = useAdminAuth();
-  const [counts, setCounts] = useState<Counts>({
-    comments: null,
-    media: null,
-    prayer: null,
-    chapterJoin: null,
-    volunteer: null,
-    invitations: null,
-  });
-
-  useEffect(() => {
-    let cancelled = false;
-
-    async function countOf(table: "blog_comments" | "media_content", status: "pending") {
-      const { count } = await supabase
-        .from(table)
-        .select("id", { count: "exact", head: true })
-        .eq("status", status);
-      return count ?? 0;
-    }
-
-    async function load() {
-      const [comments, media] = await Promise.all([
-        countOf("blog_comments", "pending"),
-        countOf("media_content", "pending"),
-      ]);
-      if (cancelled) return;
-      setCounts((prev) => ({ ...prev, comments, media }));
-
-      if (!isAdmin) return;
-
-      const [{ count: prayer }, { count: chapterJoin }, { count: volunteer }, { count: invitations }] =
-        await Promise.all([
-          supabase.from("prayer_requests").select("id", { count: "exact", head: true }).eq("status", "pending"),
-          supabase
-            .from("chapter_join_requests")
-            .select("id", { count: "exact", head: true })
-            .eq("status", "pending"),
-          supabase
-            .from("volunteer_applications")
-            .select("id", { count: "exact", head: true })
-            .in("status", ["pending", "reviewing"]),
-          supabase
-            .from("booking_invitations")
-            .select("id", { count: "exact", head: true })
-            .in("status", ["pending", "contacted"]),
-        ]);
-      if (cancelled) return;
-      setCounts((prev) => ({
-        ...prev,
-        prayer: prayer ?? 0,
-        chapterJoin: chapterJoin ?? 0,
-        volunteer: volunteer ?? 0,
-        invitations: invitations ?? 0,
-      }));
-    }
-
-    load();
-    return () => {
-      cancelled = true;
-    };
-  }, [isAdmin]);
+  const counts = useAttentionCounts(isAdmin);
+  const queues = QUEUES.filter((q) => q.role !== "admin" || isAdmin);
+  const loaded = queues.every((q) => counts[q.key] !== null);
+  const waiting = queues.filter((q) => (counts[q.key] ?? 0) > 0);
+  const total = waiting.reduce((sum, q) => sum + (counts[q.key] ?? 0), 0);
+  const today = new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long" }).format(new Date());
 
   return (
     <div className="admin-home">
       <header className="admin-home__header">
-        <h1>Welcome back{profile?.first_name ? `, ${profile.first_name}` : ""}</h1>
-        <p>Here's what needs attention.</p>
+        <p className="admin-home__date">{today}</p>
+        <h1>
+          {greeting()}{profile?.first_name ? `, ${profile.first_name}` : ""}.
+        </h1>
+        <p className="admin-home__summary">
+          {!loaded
+            ? "Checking what's come in…"
+            : total === 0
+              ? "Everything's been looked after. Nothing is waiting for you."
+              : `${total} ${total === 1 ? "thing is" : "things are"} waiting for you.`}
+        </p>
       </header>
 
-      <div className="admin-tiles">
-        {TILES.filter((t) => t.role !== "admin" || isAdmin).map((tile) => (
-          <Link key={tile.key} to={tile.to} className="admin-tile">
-            <span className="admin-tile__count">{counts[tile.key] ?? "…"}</span>
-            <span className="admin-tile__label">{tile.label}</span>
-          </Link>
-        ))}
-      </div>
+      <section className="admin-home__section" aria-labelledby="admin-attention">
+        <h2 id="admin-attention" className="admin-home__h2">Needs attention</h2>
+        <ul className="admin-attention">
+          {queues.map((q) => {
+            const n = counts[q.key];
+            const zero = n === 0;
+            return (
+              <li key={q.key}>
+                <Link to={q.to} className={`admin-attention__row${zero ? " is-clear" : ""}`}>
+                  <span className="admin-attention__icon"><AdminIcon name={q.icon} /></span>
+                  <span className="admin-attention__n nums">{n === null ? "·" : n}</span>
+                  <span className="admin-attention__label">{n === 1 ? q.one : q.many}</span>
+                  <span className="admin-attention__go" aria-hidden="true">{zero ? "All clear" : "Review"}</span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      <section className="admin-home__section" aria-labelledby="admin-shortcuts">
+        <h2 id="admin-shortcuts" className="admin-home__h2">Shortcuts</h2>
+        <div className="admin-shortcuts">
+          {SHORTCUTS.filter((s) => s.role !== "admin" || isAdmin).map((s) => (
+            <Link key={s.to} to={s.to} className="admin-shortcut">
+              <AdminIcon name={s.icon} />
+              <span>{s.label}</span>
+            </Link>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

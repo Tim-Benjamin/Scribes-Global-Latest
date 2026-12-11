@@ -18,52 +18,13 @@
 }
 
 /* ---------- Brand mark: three overlapping discs ---------- */
-.brandmark {
-  position: relative;
-  display: inline-block;
-  width: 1.9rem;
-  height: 1.1rem;
-  flex: none;
-}
 
-.brandmark i {
-  position: absolute;
-  top: 0;
-  width: 1.1rem;
-  height: 1.1rem;
-  border-radius: 50%;
-  mix-blend-mode: multiply;
-  transition: transform 0.6s var(--ease-back);
-}
 
-.brandmark i:nth-child(1) {
-  left: 0;
-  background: var(--purple);
-}
 
-.brandmark i:nth-child(2) {
-  left: 0.4rem;
-  background: var(--magenta);
-}
 
-.brandmark i:nth-child(3) {
-  left: 0.8rem;
-  background: var(--cyan);
-}
 
-:root[data-page-theme="night"] .nav .brandmark i,
-:root[data-page-theme="purple"] .nav .brandmark i,
-.theme-night .brandmark i {
-  mix-blend-mode: screen;
-}
 
-a:hover .brandmark i:nth-child(1) {
-  transform: translateX(-0.25rem);
-}
 
-a:hover .brandmark i:nth-child(3) {
-  transform: translateX(0.25rem);
-}
 
 /* =========================================================
    NAV BAR
@@ -111,6 +72,20 @@ a:hover .brandmark i:nth-child(3) {
 .nav.is-menu::before {
   opacity: 0;
 }
+
+/* ---------- Logo (mask: takes the current text colour) ---------- */
+.logo {
+  display: inline-block;
+  flex: none;
+  background-color: currentColor;
+  -webkit-mask: var(--logo-src) center / contain no-repeat;
+  mask: var(--logo-src) center / contain no-repeat;
+  transition: background-color 0.5s var(--ease-out, ease);
+}
+.logo--wordmark { --logo-src: url("/brand/scribes-wordmark.png"); aspect-ratio: 720 / 321; height: 2.6rem; }
+.logo--full { --logo-src: url("/brand/scribes-logo.png"); aspect-ratio: 1400 / 713; width: 13rem; }
+.nav-logo { height: clamp(2.6rem, 2rem + 1.4vw, 3.5rem); }
+.ft-logo { width: clamp(11rem, 9rem + 6vw, 15rem); }
 
 .nav-brand {
   display: inline-flex;
@@ -243,8 +218,8 @@ a:hover .brandmark i:nth-child(3) {
     display: none;
   }
 
-  .nav-brand-word {
-    font-size: 0.98rem;
+  .nav-logo {
+    height: 2.5rem;
   }
 }
 

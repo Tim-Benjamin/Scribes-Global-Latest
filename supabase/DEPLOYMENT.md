@@ -69,6 +69,7 @@ supabase functions deploy newsletter-subscribe
 supabase functions deploy confirm-subscription
 supabase functions deploy newsletter-unsubscribe
 supabase functions deploy media-submit
+supabase functions deploy media-upload-url
 supabase functions deploy media-upload-notify
 ```
 

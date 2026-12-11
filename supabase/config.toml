@@ -51,3 +51,6 @@ verify_jwt = false
 
 [functions.mcp]
 verify_jwt = false
+
+[functions.media-upload-url]
+verify_jwt = false

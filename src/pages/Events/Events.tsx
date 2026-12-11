@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import EventsHero from "../../components/events/EventsHero";
+import SignatureHero from "../../components/events/signature/SignatureHero";
 import FeaturedEvent from "../../components/events/FeaturedEvent";
 import EventsFilter, { type FilterOption } from "../../components/events/EventsFilter";
 import EventIndexList from "../../components/events/EventIndexList";
@@ -51,7 +51,8 @@ export default function Events() {
 
   return (
     <div className="page-events">
-      <EventsHero
+      <SignatureHero
+        events={events}
         upcomingCount={groups.upcoming.length + groups.ongoing.length}
         totalCount={events.length}
         loading={loading}

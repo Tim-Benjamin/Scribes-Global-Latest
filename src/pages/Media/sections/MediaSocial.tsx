@@ -1,96 +1,132 @@
-import { useRef } from "react";
-import type { InstagramPost, SocialStat, TikTokPost } from "../../../lib/supabase/queries/media";
-import { Reveal, ScrollTrigger, Section, SectionHead, gsap, useGsap } from "../../../fx";
-import { PlayGlyph } from "../../Home/sections/HomeVideos";
+import { useState } from "react";
+import type { InstagramPost, TikTokPost } from "../../../lib/supabase/queries/media";
+import { Section, SectionHead } from "../../../fx";
 import { MEDIA_SOCIAL } from "../../../content/media";
-import { formatNumber } from "../format";
+import { SITE } from "../../../content/site";
+import { instagramEmbed, tiktokEmbed } from "../../../lib/media/embeds";
 
-/** Counts up through the same 12.4K-style formatting the page always used. */
-function StatCount({ value }: { value: number | null }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const final = formatNumber(value);
+const profileUrl = (host: string) => SITE.sameAs.find((s) => s.includes(host)) ?? null;
 
-  useGsap(({ reduced, scope }) => {
-    const target = value ?? 0;
-    if (reduced || target <= 0) return undefined;
-    const state = { n: 0 };
-    scope.textContent = formatNumber(0);
-    const st = ScrollTrigger.create({
-      trigger: scope,
-      start: "top 90%",
-      once: true,
-      onEnter: () => gsap.to(state, {
-        n: target,
-        duration: 2.2,
-        ease: "power3.out",
-        onUpdate: () => { scope.textContent = formatNumber(Math.round(state.n)); },
-        onComplete: () => { scope.textContent = final; },
-      }),
-    });
-    return () => st.kill();
-  }, [value, final], ref);
+/* ---------- one phone-shaped frame ---------- */
 
-  return <span ref={ref} className="md-stat-n nums">{final}</span>;
-}
-
-interface MediaSocialProps {
-  stats: SocialStat[];
-  instagram: InstagramPost[];
-  tiktok: TikTokPost[];
-}
-
-export default function MediaSocial({ stats, instagram, tiktok }: MediaSocialProps) {
-  if (!stats.length && !instagram.length && !tiktok.length) return null;
+function Frame({ platform, embed, label, href, index }: {
+  platform: "instagram" | "tiktok";
+  embed: string;
+  label: string;
+  href: string;
+  index: number;
+}) {
+  const [playing, setPlaying] = useState(false);
+  const name = platform === "instagram" ? MEDIA_SOCIAL.instagram : MEDIA_SOCIAL.tiktok;
 
   return (
-    <Section theme="cyan" className="md-social" ariaLabelledby="md-social-title">
+    <li className={`md-frame md-frame--${platform}${playing ? " is-playing" : ""}`}>
+      {playing ? (
+        <iframe
+          className="md-frame-embed"
+          src={embed}
+          title={`${name}: ${label}`}
+          loading="lazy"
+          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+          allowFullScreen
+          scrolling="no"
+        />
+      ) : (
+        // The post only loads (and the platform only sees the visitor) after a tap.
+        <button type="button" className="md-frame-cover" onClick={() => setPlaying(true)} aria-label={`Play ${name} post: ${label}`}>
+          <span className="md-frame-n nums" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+          <span className="md-frame-logo" aria-hidden="true">{platform === "instagram" ? <InstagramGlyph /> : <TikTokGlyph />}</span>
+          <span className="md-frame-play" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" /></svg>
+          </span>
+          <span className="md-frame-label">{label}</span>
+          <span className="md-frame-hint" aria-hidden="true">{MEDIA_SOCIAL.tapToPlay}</span>
+        </button>
+      )}
+      <a className="md-frame-out" href={href} target="_blank" rel="noopener noreferrer">
+        {MEDIA_SOCIAL.openOn(name)} <span aria-hidden="true">↗</span>
+      </a>
+    </li>
+  );
+}
+
+function Row({ id, title, follow, followHref, children }: {
+  id: string;
+  title: string;
+  follow: string;
+  followHref: string | null;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="md-row" aria-labelledby={id}>
+      <div className="md-row-head">
+        <h3 id={id} className="md-row-title">{title}</h3>
+        {followHref ? (
+          <a className="md-row-follow" href={followHref} target="_blank" rel="noopener noreferrer">{follow}</a>
+        ) : null}
+      </div>
+      <ul className="md-frames">{children}</ul>
+    </div>
+  );
+}
+
+/* ---------- section ---------- */
+
+export default function MediaSocial({ instagram, tiktok }: { instagram: InstagramPost[]; tiktok: TikTokPost[] }) {
+  const ig = instagram
+    .map((p) => ({ p, embed: instagramEmbed(p.post_url) }))
+    .filter((x): x is { p: InstagramPost; embed: string } => !!x.embed);
+  const tt = tiktok
+    .map((p) => ({ p, embed: tiktokEmbed(p.video_url) }))
+    .filter((x): x is { p: TikTokPost; embed: string } => !!x.embed);
+  if (!ig.length && !tt.length) return null;
+
+  return (
+    <Section theme="night" className="md-social" ariaLabelledby="md-social-title">
       <div className="wrap">
         <SectionHead id="md-social-title" kicker={MEDIA_SOCIAL.kicker} title={MEDIA_SOCIAL.title} size="xl" />
 
-        {stats.length ? (
-          <ul className="md-stats">
-            {stats.map((stat) => (
-              <li key={stat.id} className="md-stat">
-                <StatCount value={stat.follower_count} />
-                <span className="md-stat-p">{stat.platform}</span>
-              </li>
+        {ig.length ? (
+          <Row id="md-row-ig" title={MEDIA_SOCIAL.instagram} follow={MEDIA_SOCIAL.follow} followHref={profileUrl("instagram.com")}>
+            {ig.map(({ p, embed }, i) => (
+              <Frame
+                key={`ig-${p.id}`}
+                platform="instagram"
+                embed={embed}
+                label={p.caption || MEDIA_SOCIAL.instagramFallback(p.slot)}
+                href={p.post_url ?? "#"}
+                index={i}
+              />
             ))}
-          </ul>
+          </Row>
         ) : null}
 
-        {instagram.length || tiktok.length ? (
-          <Reveal className="md-links" stagger={0.07}>
-            {instagram.map((post) => (
-              <a
-                key={`ig-${post.id}`}
-                className="md-link md-link--ig"
-                href={post.post_url ?? undefined}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-cursor="Open"
-              >
-                <span className="md-link-tag">{MEDIA_SOCIAL.instagram}</span>
-                <strong className="md-link-text">{post.caption || MEDIA_SOCIAL.instagramFallback(post.slot)}</strong>
-                <span className="md-link-arrow" aria-hidden="true">↗</span>
-              </a>
+        {tt.length ? (
+          <Row id="md-row-tt" title={MEDIA_SOCIAL.tiktok} follow={MEDIA_SOCIAL.follow} followHref={profileUrl("tiktok.com")}>
+            {tt.map(({ p, embed }, i) => (
+              <Frame
+                key={`tt-${p.id}`}
+                platform="tiktok"
+                embed={embed}
+                label={MEDIA_SOCIAL.tiktokLabel(p.slot)}
+                href={p.video_url ?? "#"}
+                index={i}
+              />
             ))}
-            {tiktok.map((post) => (
-              <a
-                key={`tt-${post.id}`}
-                className="md-link md-link--tt"
-                href={post.video_url ?? undefined}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-cursor="Watch"
-              >
-                <span className="md-link-tag">{MEDIA_SOCIAL.tiktok}</span>
-                <span className="md-link-play" aria-hidden="true"><PlayGlyph /></span>
-                <strong className="md-link-text">{MEDIA_SOCIAL.tiktokLabel(post.slot)}</strong>
-              </a>
-            ))}
-          </Reveal>
+          </Row>
         ) : null}
       </div>
     </Section>
+  );
+}
+
+function InstagramGlyph() {
+  return (
+    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" /></svg>
+  );
+}
+function TikTokGlyph() {
+  return (
+    <svg viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5" /><path d="M14 3c.4 2.6 2.2 4.4 5 4.6" /></svg>
   );
 }

@@ -10,7 +10,7 @@ import { Marquee, Reveal, RollButton, Section, SectionHead, Split, gsap, useGsap
 import { CHAPTERS_CTA, CHAPTERS_LIST } from "../../content/chapters";
 import "./chapters.css";
 
-type ChapterFilter = "all" | "campus" | "community";
+type ChapterFilter = "all" | "campus" | "international";
 
 export default function Chapters() {
   const { chapters, loading, error, refetch } = useChapters();
@@ -18,11 +18,11 @@ export default function Chapters() {
   const ctaRef = useRef<HTMLElement>(null);
 
   const campusCount = chapters.filter((c) => Boolean(c.is_campus)).length;
-  const communityCount = chapters.length - campusCount;
+  const internationalCount = chapters.length - campusCount;
 
   const filtered = useMemo(() => {
     if (filter === "campus") return chapters.filter((c) => Boolean(c.is_campus));
-    if (filter === "community") return chapters.filter((c) => !c.is_campus);
+    if (filter === "international") return chapters.filter((c) => !c.is_campus);
     return chapters;
   }, [chapters, filter]);
 
@@ -44,7 +44,7 @@ export default function Chapters() {
   const filters: { key: ChapterFilter; label: string; count: number; show: boolean }[] = [
     { key: "all", label: CHAPTERS_LIST.filters.all, count: chapters.length, show: true },
     { key: "campus", label: CHAPTERS_LIST.filters.campus, count: campusCount, show: campusCount > 0 },
-    { key: "community", label: CHAPTERS_LIST.filters.community, count: communityCount, show: communityCount > 0 },
+    { key: "international", label: CHAPTERS_LIST.filters.international, count: internationalCount, show: internationalCount > 0 },
   ];
 
   return (

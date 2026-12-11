@@ -1,0 +1,553 @@
+/* =========================================================
+   EVENTS HERO — "A year with Scribes" (prefix: evs-)
+   ========================================================= */
+.evs {
+  --evs-accent: var(--magenta);
+  --evs-accent-rgb: 197, 56, 191;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100svh;
+  min-height: max(100svh, 40rem);
+  overflow: hidden;
+  color: #fff;
+  background:
+    radial-gradient(80% 60% at 70% 40%, rgba(78, 13, 133, 0.7), transparent 70%),
+    var(--night);
+}
+
+.evs--cyan { --evs-accent: var(--cyan); --evs-accent-rgb: 30, 188, 249; }
+.evs--purple { --evs-accent: #9b5cf6; --evs-accent-rgb: 155, 92, 246; }
+
+/* Background: the admin's image/video per event, or a plain brand gradient. */
+.evs-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+.evs-fallback {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+  background: linear-gradient(135deg, var(--night) 0%, var(--purple-deep) 55%, var(--purple) 100%);
+}
+.evs-fallback.is-active { opacity: 1; }
+.evs-fallback--magenta { background: linear-gradient(135deg, var(--night) 0%, var(--purple-deep) 50%, #7a1f7a 100%); }
+.evs-fallback--cyan { background: linear-gradient(135deg, var(--night) 0%, #1d1650 50%, #0d4f7a 100%); }
+
+/* Keeps text readable on every scene: darker on the left and bottom. */
+.evs-veil {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(18, 6, 31, 0.78) 0%, rgba(18, 6, 31, 0.35) 48%, rgba(18, 6, 31, 0) 75%),
+    linear-gradient(0deg, rgba(18, 6, 31, 0.85) 0%, rgba(18, 6, 31, 0) 32%),
+    radial-gradient(120% 80% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.35) 100%);
+}
+
+/* The coloured sheet that turns across between slides. */
+.evs-wipe {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  clip-path: inset(0 100% 0 0);
+  background: linear-gradient(100deg, var(--purple) 0%, var(--magenta) 60%, var(--cyan) 100%);
+}
+.evs-wipe--cyan { background: linear-gradient(100deg, var(--purple) 0%, var(--cyan) 100%); }
+.evs-wipe--purple { background: linear-gradient(100deg, var(--night-2) 0%, var(--purple) 55%, var(--magenta) 100%); }
+
+/* ---------- top line ---------- */
+.evs-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: clamp(5.75rem, 13vh, 8rem);
+}
+
+.evs-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0;
+  font-size: var(--step-0);
+  font-weight: 750;
+  letter-spacing: 0.01em;
+}
+.evs-heading-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--evs-accent);
+  box-shadow: 0 0 0 4px rgba(var(--evs-accent-rgb), 0.25);
+  transition: background 0.6s, box-shadow 0.6s;
+}
+.evs-heading-sep { opacity: 0.35; font-weight: 300; }
+.evs-heading-soft { font-weight: 400; opacity: 0.72; }
+
+.evs-stats {
+  display: flex;
+  gap: 1.25rem;
+  margin: 0;
+  font-size: var(--step--1);
+  color: rgba(255, 255, 255, 0.7);
+}
+.evs-stats strong {
+  color: #fff;
+  font-size: var(--step-1);
+  font-weight: 800;
+  margin-right: 0.2rem;
+}
+
+/* ---------- slide ---------- */
+.evs-stage {
+  display: flex;
+  align-items: center;
+  min-height: 0;
+  padding-block: clamp(1.5rem, 4vh, 3rem);
+  outline: none;
+  touch-action: pan-y;
+}
+
+.evs-content {
+  display: grid;
+  justify-items: start;
+  gap: clamp(0.9rem, 2.2vh, 1.4rem);
+  max-width: min(62rem, 100%);
+}
+
+.evs-label {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  background: var(--evs-accent);
+  color: var(--ink);
+  font-size: clamp(0.72rem, 0.68rem + 0.2vw, 0.85rem);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  box-shadow: 0 10px 40px -10px rgba(var(--evs-accent-rgb), 0.8);
+}
+.evs--magenta .evs-label { color: #fff; }
+
+.evs-next {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-right: 0.25rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  letter-spacing: 0.12em;
+}
+.evs-next::before {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: #4ade80;
+  animation: evs-pulse 1.6s ease-in-out infinite;
+}
+
+.evs-title {
+  margin: 0;
+  font-size: clamp(3.2rem, 1.4rem + 8.6vw, min(10.5rem, 19svh));
+  font-weight: 900;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+/* Long names ("Scripts on Scrolls") get a smaller size so the slide fits. */
+.evs-title--long {
+  font-size: clamp(2.8rem, 1rem + 6.2vw, min(7.6rem, 13svh));
+}
+.evs-word {
+  display: inline-flex;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+  margin-right: 0.22em;
+}
+.evs-word:last-child { margin-right: 0; }
+.evs-char {
+  display: inline-block;
+  will-change: transform;
+  transform-origin: 0 100%;
+}
+
+.evs-desc {
+  margin: 0;
+  max-width: 44ch;
+  font-size: var(--step-1);
+  font-weight: 300;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.evs-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.evs-tags li {
+  padding: 0.55rem 1.1rem;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(8px);
+  font-size: var(--step--1);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ---------- "See upcoming dates": pill that grows into a panel ---------- */
+/* Reserves the pill's footprint; the panel grows UP over the slide from it
+   so opening it never pushes the page around. */
+.evs-dates {
+  position: relative;
+  height: 3.9rem;
+  margin-top: 0.4rem;
+}
+
+.evs-dates-morph {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 4;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 18px 60px -18px rgba(var(--evs-accent-rgb), 0.9);
+}
+.evs-dates-morph.is-open {
+  width: min(30rem, calc(100vw - 2.5rem));
+  border-radius: 24px;
+}
+
+.evs-dates-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.95rem 1.5rem 0.95rem 0.95rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.evs-dates-plus {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--evs-accent);
+  color: #fff;
+  font-size: 1.45rem;
+  font-weight: 500;
+  line-height: 1;
+  padding-bottom: 0.1rem;
+  transition: transform 0.4s var(--ease-out, ease);
+}
+.evs-dates-trigger:hover .evs-dates-plus { transform: rotate(90deg) scale(1.08); }
+.evs-dates-trigger:focus-visible { outline: 3px solid var(--evs-accent); outline-offset: -3px; border-radius: 999px; }
+
+.evs-dates-panel {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem 1.25rem 1.35rem;
+}
+.evs-dates-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.evs-dates-kicker {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(22, 12, 34, 0.55);
+}
+.evs-dates-rhythm {
+  margin: 0.15rem 0 0;
+  font-size: var(--step-1);
+  font-weight: 800;
+}
+.evs-dates-close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--paper-2);
+  color: var(--ink);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.3s;
+}
+.evs-dates-close:hover { background: var(--ink); color: #fff; transform: rotate(90deg); }
+
+.evs-dates-empty {
+  margin: 0;
+  padding: 1rem;
+  border-radius: 16px;
+  background: var(--paper);
+  color: rgba(22, 12, 34, 0.7);
+}
+
+.evs-dates-list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.evs-dates-list li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.65rem;
+  border-radius: 16px;
+  background: var(--paper);
+}
+.evs-dates-cal {
+  display: grid;
+  place-items: center;
+  width: 3.2rem;
+  height: 3.2rem;
+  border-radius: 12px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.evs-dates-cal strong { font-size: 1.25rem; font-weight: 900; }
+.evs-dates-info { display: grid; gap: 0.15rem; min-width: 0; }
+.evs-dates-title { font-weight: 800; }
+.evs-dates-meta { font-size: 0.82rem; color: rgba(22, 12, 34, 0.62); }
+.evs-dates-link {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--purple);
+  white-space: nowrap;
+  text-decoration: none;
+}
+.evs-dates-link:hover { text-decoration: underline; }
+
+/* ---------- bottom: controls + year timeline ---------- */
+.evs-bottom {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: end;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  padding-bottom: clamp(1.25rem, 4vh, 2.5rem);
+}
+
+.evs-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.evs-ctl {
+  display: grid;
+  place-items: center;
+  width: 2.9rem;
+  height: 2.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: background 0.25s, border-color 0.25s, transform 0.25s;
+}
+.evs-ctl:hover:not(:disabled) { background: #fff; color: var(--ink); transform: scale(1.06); }
+.evs-ctl:disabled { opacity: 0.4; cursor: default; }
+.evs-ctl--play { font-size: 0.72rem; letter-spacing: -0.1em; }
+.evs-ctl:focus-visible, .evs-marker:focus-visible, .evs-explore:focus-visible { outline: 3px solid var(--evs-accent); outline-offset: 3px; }
+
+.evs-count {
+  margin-left: 0.5rem;
+  font-size: var(--step-1);
+  font-weight: 800;
+}
+.evs-count span { opacity: 0.45; font-weight: 500; }
+
+.evs-year { display: grid; gap: 0.55rem; min-width: 0; }
+
+.evs-months {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.38);
+}
+.evs-months li { transition: color 0.5s; }
+.evs-months li.is-on { color: #fff; }
+
+.evs-track {
+  position: relative;
+  height: 2px;
+  margin: 0.6rem 0;
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.35) 0 1px, transparent 1px calc(100% / 12)), rgba(255, 255, 255, 0.14);
+}
+
+.evs-today {
+  position: absolute;
+  top: -7px;
+  width: 1px;
+  height: 16px;
+  background: rgba(255, 255, 255, 0.6);
+}
+.evs-today::after {
+  content: "Today";
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  translate: -50% 0;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+  white-space: nowrap;
+}
+
+.evs-marker {
+  --c: var(--magenta);
+  position: absolute;
+  top: 50%;
+  width: 1.1rem;
+  height: 1.1rem;
+  padding: 0;
+  translate: -50% -50%;
+  border: 2px solid rgba(18, 6, 31, 0.9);
+  border-radius: 50%;
+  background: var(--c);
+  cursor: pointer;
+  transition: transform 0.35s var(--ease-out, ease), box-shadow 0.35s;
+}
+.evs-marker--cyan { --c: var(--cyan); }
+.evs-marker--purple { --c: #9b5cf6; }
+.evs-marker:hover { transform: scale(1.35); }
+.evs-marker.is-active {
+  transform: scale(1.45);
+  box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.15), 0 0 24px 6px var(--c);
+}
+.evs-marker-name {
+  position: absolute;
+  bottom: calc(100% + 0.55rem);
+  left: 50%;
+  translate: -50% 4px;
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 0.62rem;
+  font-weight: 800;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s, translate 0.25s;
+}
+.evs-marker:hover .evs-marker-name,
+.evs-marker:focus-visible .evs-marker-name { opacity: 1; translate: -50% 0; }
+
+.evs-progress {
+  height: 2px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.1);
+}
+.evs-progress-bar {
+  display: block;
+  height: 100%;
+  background: var(--evs-accent);
+  transform-origin: 0 50%;
+  animation-name: evs-progress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+.evs-explore {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.2rem;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  color: #fff;
+  font-size: var(--step--1);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.25s, color 0.25s;
+}
+.evs-explore:hover { background: #fff; color: var(--ink); }
+
+@keyframes evs-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes evs-pulse {
+  50% { opacity: 0.35; }
+}
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 899px) {
+  .evs-veil {
+    background:
+      linear-gradient(0deg, rgba(18, 6, 31, 0.92) 0%, rgba(18, 6, 31, 0.5) 45%, rgba(18, 6, 31, 0.25) 100%);
+  }
+  .evs-stats { display: none; }
+  .evs-label { letter-spacing: 0.1em; border-radius: 18px; }
+  .evs-bottom {
+    grid-template-columns: 1fr;
+    gap: 1.1rem;
+  }
+  .evs-controls { order: 2; }
+  .evs-year { order: 1; }
+  .evs-explore { display: none; }
+  .evs-months { font-size: 0.56rem; letter-spacing: 0; }
+  .evs-dates-morph.is-open { width: calc(100vw - 2.5rem); }
+  .evs-dates-list li { grid-template-columns: auto 1fr; }
+  .evs-dates-link { grid-column: 2; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .evs-progress { display: none; }
+  .evs-next::before { animation: none; }
+}

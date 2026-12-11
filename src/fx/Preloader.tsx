@@ -48,7 +48,14 @@ export default function Preloader() {
       },
     });
 
-    tl.from(root.querySelectorAll(".pl-mark .sc"), { yPercent: 120, stagger: 0.05, duration: 1, ease: "sg.out" })
+    // Explicit start AND end values: a plain .from() animates back to whatever
+    // the letters currently show, which is "hidden" if this effect restarts
+    // (React re-runs effects in development), so SCRIBES never appeared.
+    tl.fromTo(
+      root.querySelectorAll(".pl-mark .sc"),
+      { yPercent: 120 },
+      { yPercent: 0, stagger: 0.05, duration: 1, ease: "sg.out" },
+    )
       .to(state, {
         n: 100,
         duration: 2.1,
@@ -59,8 +66,13 @@ export default function Preloader() {
       }, 0.2)
       .to(root.querySelector(".pl-bar-fill"), { scaleX: 1, duration: 2.1, ease: "power2.inOut" }, 0.2);
 
+    // The CSS hides each word with translateY(110%) until this runs. GSAP would
+    // read that as a fixed pixel `y` and keep it on top of yPercent, so words
+    // never fully left and piled up on each other. Reset y to 0 and let
+    // yPercent alone move them.
+    gsap.set(words, { y: 0, yPercent: 110 });
     words.forEach((w, i) => {
-      tl.fromTo(w, { yPercent: 110 }, { yPercent: 0, duration: 0.32, ease: "sg.out" }, 0.25 + i * 0.33)
+      tl.fromTo(w, { y: 0, yPercent: 110 }, { yPercent: 0, duration: 0.32, ease: "sg.out" }, 0.25 + i * 0.33)
         .to(w, { yPercent: -110, duration: 0.28, ease: "power2.in" }, 0.25 + i * 0.33 + 0.26);
     });
 

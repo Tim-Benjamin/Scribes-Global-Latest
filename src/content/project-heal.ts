@@ -62,7 +62,7 @@ export const HEAL_HERO = {
     { strong: "Aseye Adonu" },
     ", a member of Scribes. The aim is to extend love to all — by helping the less privileged with gifts and resources, and empowering them through education.",
   ] as RichText,
-  give: { label: "Give to H.E.A.L", to: "/give" },
+  give: { label: "Give to H.E.A.L", to: "https://donate.changoapp.com/group/099600BE-F51C-43F6-BC5A-BFD39D1656F5/campaign/6728c4e07586d" },
   projects: { label: "See Our Projects", href: "#projects" },
   scroll: "Scroll",
 };
@@ -317,7 +317,7 @@ export const HEAL_CTA = {
   titleLines: ["HELP, EDUCATE", "& LOVE."],
   description:
     "Your support enables us to reach more children, more communities, and more lives with the love of Christ in practical, tangible ways.",
-  give: { label: "Give to H.E.A.L", to: "/give" },
+  give: { label: "Give to H.E.A.L", to: "https://donate.changoapp.com/group/099600BE-F51C-43F6-BC5A-BFD39D1656F5/campaign/6728c4e07586d" },
   volunteer: { label: "Volunteer", to: "/volunteer" },
 };
 

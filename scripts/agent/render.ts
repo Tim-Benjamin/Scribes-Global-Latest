@@ -329,7 +329,7 @@ export function serverCard() {
     title: SITE.name,
     description: "Read-only info on Scribes Global: ministries, chapters, events, stories, contact details.",
     websiteUrl: `${SITE.url}/`,
-    icons: [{ src: absolute(SITE.logo), mimeType: "image/svg+xml" }],
+    icons: [{ src: absolute(SITE.logo), mimeType: "image/png" }],
     remotes: [
       {
         type: "streamable-http",

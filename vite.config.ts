@@ -31,7 +31,8 @@ export default defineConfig(({ command, mode }) => {
         registerType: "autoUpdate",
 
         includeAssets: [
-          "favicon.svg",
+          "favicon.png",
+          "favicon.ico",
         ],
 
         manifest: {

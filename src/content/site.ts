@@ -17,7 +17,7 @@ export const SITE = {
     "Scribes Global is a non-profit, non-denominational evangelistic ministry preaching the gospel through creative arts — poetry, music, and spoken word. Founded in Ghana on 22 May 2017, with campus chapters and communities around the world.",
   foundingDate: "2017-05-22",
   foundingLocation: "Ghana",
-  logo: "/favicon.svg",
+  logo: "/favicon.png",
   locale: "en",
   country: "GH",
   email: "info@scribesglobal.org",

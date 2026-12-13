@@ -142,27 +142,30 @@ export type LikeResult =
   | { ok: true; liked: boolean; likes: number }
   | { ok: false; code: string; message: string };
 
+const LIKE_ERRORS: Record<string, string> = {
+  sign_in_required: "Sign in to like stories.",
+  likes_disabled: "Likes are turned off right now.",
+  not_found: "This story isn't available any more.",
+  bad_device: "Couldn't save your like. Refresh the page and try again.",
+};
+
 /** Likes or unlikes a post from this device (one like per device). */
 export async function setPostLike(postId: number, like: boolean): Promise<LikeResult> {
-  const { data, error } = await supabase.functions.invoke("like-post", {
-    body: { post_id: postId, device_id: deviceId(), action: like ? "like" : "unlike" },
+  const { data, error } = await supabase.rpc("set_post_like", {
+    p_post_id: postId,
+    p_device_id: deviceId(),
+    p_like: like,
   });
   if (error) {
-    let code = "server_error";
-    let message = "Couldn't save your like. Try again.";
-    try {
-      const body = await (error as { context?: Response }).context?.json();
-      code = body?.error?.code ?? code;
-      message = body?.error?.message ?? message;
-    } catch {
-      /* not JSON */
-    }
-    return { ok: false, code, message };
+    const code = Object.keys(LIKE_ERRORS).find((k) => error.message?.includes(k)) ?? "server_error";
+    if (import.meta.env.DEV) console.warn("set_post_like failed:", error.message);
+    return { ok: false, code, message: LIKE_ERRORS[code] ?? "Couldn't save your like. Check your connection and try again." };
   }
-  const liked = Boolean(data?.liked);
+  const res = (data ?? {}) as { liked?: boolean; likes?: number };
+  const liked = Boolean(res.liked);
   const ids = readIds(LIKED_KEY).filter((id) => id !== postId);
   writeIds(LIKED_KEY, liked ? [...ids, postId] : ids);
-  return { ok: true, liked, likes: Number(data?.likes ?? 0) };
+  return { ok: true, liked, likes: Number(res.likes ?? 0) };
 }
 
 export type FeatureMode = "anonymous" | "members_only" | "hidden";

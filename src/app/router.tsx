@@ -48,6 +48,7 @@ import MediaPageSettings from "../pages/Admin/content/media/MediaPageSettings";
 import EventsHeroSettings from "../pages/Admin/content/events/EventsHeroSettings";
 import MomentsAdmin from "../pages/Admin/content/moments/MomentsAdmin";
 import AnnouncementsAdmin from "../pages/Admin/content/announcements/AnnouncementsAdmin";
+import EventAttendees from "../pages/Admin/content/events/EventAttendees";
 import VideoForm from "../pages/Admin/content/videos/VideoForm";
 
 function RootLayout() {
@@ -257,6 +258,10 @@ export const router = createBrowserRouter([
             // Homepage videos are ordinary homepage content, not a
             // moderation/admin-tier resource — staff-level access, same as
             // blog posts and events.
+            {
+                path: "registrations",
+                element: <EventAttendees />,
+            },
             {
                 path: "notices",
                 element: (

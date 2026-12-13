@@ -1,98 +1,152 @@
-/* Event countdown — takes its colours from the surrounding theme. */
+/* Event countdown — purple split-flap cards in Baloo 2. */
 .cd {
-  --cd-size: 2.4rem;
+  --cd-h: 4.2rem;              /* card height */
+  --cd-top: #7c3aed;           /* upper half */
+  --cd-bottom: #6d28d9;        /* lower half */
+  --cd-ink: #fff;
+  --cd-word: #4e0d85;
+  --cd-shadow: rgba(78, 13, 133, 0.55);
   display: inline-flex;
   flex-direction: column;
-  gap: 0.55rem;
+  gap: 0.6rem;
   margin: 0;
-  color: inherit;
+  font-family: "Baloo 2", var(--font, system-ui), sans-serif;
 }
-.cd--sm { --cd-size: 1.45rem; gap: 0.35rem; }
-.cd--lg { --cd-size: clamp(2.6rem, 6vw, 5.2rem); gap: 0.8rem; }
+.cd--sm { --cd-h: 2.7rem; gap: 0.4rem; }
+.cd--sm .cd-hinge { opacity: 0.6; }
+.cd--lg { --cd-h: clamp(4.6rem, 10vw, 7.5rem); gap: 0.9rem; }
+
+:root[data-page-theme="night"] .cd { --cd-top: #a855f7; --cd-bottom: #9333ea; --cd-word: #e9d5ff; --cd-shadow: rgba(168, 85, 247, 0.45); }
+/* On a coloured notice card the cards turn white with purple numbers. */
+.nd-card--text .cd { --cd-top: #fff; --cd-bottom: #f3ecfd; --cd-ink: #4e0d85; --cd-word: #fff; --cd-shadow: rgba(0, 0, 0, 0.25); }
+.nd-card:not(.nd-card--text) .cd { --cd-top: #7c3aed; --cd-bottom: #6d28d9; --cd-word: #4e0d85; --cd-shadow: rgba(78, 13, 133, 0.55); }
 
 .cd-label {
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  opacity: 0.72;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--cd-word);
 }
-.cd--lg .cd-label { font-size: 0.95rem; }
+.cd--sm .cd-label { font-size: 0.85rem; }
+.cd--lg .cd-label { font-size: clamp(1.05rem, 2vw, 1.35rem); }
 
 .cd-units {
   display: inline-flex;
   align-items: flex-start;
-  gap: calc(var(--cd-size) * 0.18);
+  gap: calc(var(--cd-h) * 0.16);
 }
 
 .cd-unit {
   display: inline-flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.3rem;
+  gap: calc(var(--cd-h) * 0.1);
 }
 
-.cd-num {
-  display: inline-flex;
-  font-size: var(--cd-size);
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: -0.04em;
-  font-variant-numeric: tabular-nums;
-}
-
-.cd-digit {
+.cd-card {
   position: relative;
-  display: inline-block;
-  width: 0.62em;
-  height: 1.08em;
-  overflow: hidden;
-  text-align: center;
-}
-
-.cd-d {
-  position: absolute;
-  inset: 0;
   display: block;
-  line-height: 1.08;
+  min-width: calc(var(--cd-h) * 1.05);
+  height: var(--cd-h);
+  padding: 0 calc(var(--cd-h) * 0.14);
+  box-sizing: border-box;
+  perspective: calc(var(--cd-h) * 6);
+  border-radius: calc(var(--cd-h) * 0.18);
+  box-shadow: 0 calc(var(--cd-h) * 0.12) calc(var(--cd-h) * 0.28) calc(var(--cd-h) * -0.12) var(--cd-shadow);
+  color: var(--cd-ink);
+  font-size: calc(var(--cd-h) * 0.66);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
 }
 
-.cd-d--in { animation: cd-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
-.cd-d--out { animation: cd-out 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
-
-@keyframes cd-in {
-  from { transform: translateY(85%); opacity: 0; filter: blur(3px); }
-  to { transform: translateY(0); opacity: 1; filter: blur(0); }
+/* Each half shows half of a full-height number */
+.cd-half {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  overflow: hidden;
+  backface-visibility: hidden;
 }
-@keyframes cd-out {
-  from { transform: translateY(0); opacity: 1; }
-  to { transform: translateY(-85%); opacity: 0; filter: blur(3px); }
+.cd-half > span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: var(--cd-h);
+  display: grid;
+  place-items: center;
+  padding-top: calc(var(--cd-h) * 0.1);
+  box-sizing: border-box;
+}
+.cd-top {
+  top: 0;
+  background: var(--cd-top);
+  border-radius: calc(var(--cd-h) * 0.18) calc(var(--cd-h) * 0.18) 0 0;
+  transform-origin: 50% 100%;
+}
+.cd-top > span { top: 0; }
+.cd-bot {
+  bottom: 0;
+  background: var(--cd-bottom);
+  border-radius: 0 0 calc(var(--cd-h) * 0.18) calc(var(--cd-h) * 0.18);
+  transform-origin: 50% 0;
+}
+.cd-bot > span { bottom: 0; }
+
+/* A tiny width holder so the card is as wide as its number */
+.cd-card::before {
+  content: attr(data-w);
+  visibility: hidden;
+  display: block;
+  line-height: var(--cd-h);
+}
+
+.cd-hinge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: rgba(22, 12, 34, 0.22);
+  z-index: 3;
+}
+
+.cd-flap-top {
+  z-index: 2;
+  animation: cd-flap-top 0.32s ease-in both;
+}
+.cd-flap-bot {
+  z-index: 2;
+  animation: cd-flap-bot 0.32s 0.3s ease-out both;
+}
+@keyframes cd-flap-top {
+  from { transform: rotateX(0deg); filter: brightness(1); }
+  to { transform: rotateX(-90deg); filter: brightness(0.75); }
+}
+@keyframes cd-flap-bot {
+  from { transform: rotateX(90deg); filter: brightness(1.25); }
+  to { transform: rotateX(0deg); filter: brightness(1); }
 }
 
 .cd-word {
-  font-size: 0.7rem;
-  font-weight: 700;
-  opacity: 0.6;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--cd-word);
 }
-.cd--lg .cd-word { font-size: 0.85rem; }
-.cd--sm .cd-word { font-size: 0.62rem; }
-
-.cd-colon {
-  font-size: var(--cd-size);
-  font-weight: 300;
-  line-height: 1.08;
-  opacity: 0.35;
-  animation: cd-blink 1s steps(1) infinite;
-}
-@keyframes cd-blink { 50% { opacity: 0.12; } }
+.cd--sm .cd-word { font-size: 0.72rem; }
+.cd--lg .cd-word { font-size: clamp(0.9rem, 1.6vw, 1.1rem); }
 
 .cd--live {
   flex-direction: row;
   align-items: center;
   gap: 0.6rem;
   font-weight: 800;
-  font-size: 1rem;
+  font-size: 1.1rem;
+  color: var(--cd-word);
 }
-.cd--lg.cd--live { font-size: 1.4rem; }
+.cd--lg.cd--live { font-size: 1.5rem; }
 
 .cd-pulse {
   position: relative;
@@ -112,6 +166,6 @@
 @keyframes cd-ping { 75%, 100% { transform: scale(2.6); opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .cd-d--in, .cd-d--out, .cd-colon, .cd-pulse::after { animation: none; }
-  .cd-d--out { display: none; }
+  .cd-flap-top, .cd-flap-bot, .cd-pulse::after { animation: none; }
+  .cd-flap-top { display: none; }
 }

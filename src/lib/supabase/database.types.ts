@@ -2096,6 +2096,7 @@ export type Database = {
       is_admin: { Args: never; Returns: boolean }
       record_moment_view: { Args: { p_item_id: number }; Returns: undefined }
       record_post_view: { Args: { p_post_id: number }; Returns: number | null }
+      set_post_like: { Args: { p_post_id: number; p_device_id: string; p_like: boolean }; Returns: Json }
       is_staff: { Args: never; Returns: boolean }
       refresh_event_statuses: { Args: never; Returns: undefined }
     }

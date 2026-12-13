@@ -1,4 +1,6 @@
 import { useNow } from "./useNow";
+import "@fontsource/baloo-2/600.css";
+import "@fontsource/baloo-2/800.css";
 import "./countdown.css";
 
 type Size = "sm" | "md" | "lg";
@@ -27,30 +29,31 @@ function parts(ms: number): Parts {
 const pad = (n: number, w = 2) => String(n).padStart(w, "0");
 
 /**
- * One digit slot. The countdown only ever moves down by a second, so the
- * digit it showed a second ago is known without storing anything: when it
- * differs, the old digit rolls up and out while the new one rolls in.
+ * One split-flap card. The countdown only ever moves down by a second, so the
+ * number it showed a second ago is known without storing anything: when it
+ * differs, the top flap folds down from the old number to the new one.
  */
-function Digit({ value, prev }: { value: string; prev: string }) {
+function FlipCard({ value, prev }: { value: string; prev: string }) {
   const changed = value !== prev;
   return (
-    <span className="cd-digit" aria-hidden="true">
-      {changed ? <span key={`o${value}`} className="cd-d cd-d--out">{prev}</span> : null}
-      <span key={value} className={`cd-d${changed ? " cd-d--in" : ""}`}>{value}</span>
+    <span className="cd-card" data-w={value} aria-hidden="true">
+      <span className="cd-half cd-top"><span>{value}</span></span>
+      <span className="cd-half cd-bot"><span>{changed ? prev : value}</span></span>
+      {changed ? (
+        <>
+          <span key={`t${value}`} className="cd-half cd-top cd-flap-top"><span>{prev}</span></span>
+          <span key={`b${value}`} className="cd-half cd-bot cd-flap-bot"><span>{value}</span></span>
+        </>
+      ) : null}
+      <span className="cd-hinge" />
     </span>
   );
 }
 
 function Unit({ value, prev, width, word }: { value: number; prev: number; width: number; word: string }) {
-  const v = pad(value, width);
-  const p = pad(prev, width);
   return (
     <span className="cd-unit">
-      <span className="cd-num nums">
-        {v.split("").map((ch, i) => (
-          <Digit key={i} value={ch} prev={p[i] ?? ch} />
-        ))}
-      </span>
+      <FlipCard value={pad(value, width)} prev={pad(prev, width)} />
       <span className="cd-word">{word}</span>
     </span>
   );
@@ -88,12 +91,9 @@ export default function Countdown({ start, end, size = "md", label = "Starts in"
       {label ? <span className="cd-label">{label}</span> : null}
       <span className="cd-units">
         <Unit value={cur.d} prev={prev.d} width={dWidth} word={dayWord} />
-        <span className="cd-colon" aria-hidden="true">:</span>
-        <Unit value={cur.h} prev={prev.h} width={2} word="Hrs" />
-        <span className="cd-colon" aria-hidden="true">:</span>
-        <Unit value={cur.m} prev={prev.m} width={2} word="Min" />
-        <span className="cd-colon" aria-hidden="true">:</span>
-        <Unit value={cur.s} prev={prev.s} width={2} word="Sec" />
+        <Unit value={cur.h} prev={prev.h} width={2} word="Hours" />
+        <Unit value={cur.m} prev={prev.m} width={2} word="Mins" />
+        <Unit value={cur.s} prev={prev.s} width={2} word="Secs" />
       </span>
     </div>
   );

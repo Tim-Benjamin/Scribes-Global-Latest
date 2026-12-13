@@ -28,6 +28,10 @@ What it sets up:
   of every page on a fresh visit.
 - **Blog boosts** (new, 13 December): extra views and likes an admin adds on
   top of the real counts.
+- **Story likes** (fixed, 13 December): likes are saved by the database
+  itself, so they no longer depend on the like-post function's secret.
+- **Registrations & RSVPs** (13 December): staff can see, check in and remove
+  sign-ups in the admin.
 - **Story views** (fixed, 13 December): a safe counter visitors can use, so
   each visit to a story adds a view.
 
@@ -76,6 +80,7 @@ Google usually picks up the changes within a few days to a couple of weeks.
 | To do this | Go to |
 | --- | --- |
 | Post a pop-up notice (event, chapter registration, heads-up) | **Notices** → New notice |
+| See who registered or RSVP'd, check people in, download the list | **Registrations & RSVPs** (or **Sign-ups** on an event's row) |
 | Boost a story's views or likes | **Blog posts** → **Boost** on the story's row |
 | Post a status | **Moments** → New group → add photos, videos or text |
 | Choose the Events page backgrounds | **Events hero** |

@@ -26,6 +26,7 @@ const NAV_SECTIONS: NavSection[] = [
     label: "Content",
     items: [
       { to: "/admin/events", label: "Events", icon: "events", role: "staff" },
+      { to: "/admin/registrations", label: "Registrations & RSVPs", icon: "people", role: "staff" },
       { to: "/admin/events-hero", label: "Events hero", icon: "slides", role: "admin" },
       { to: "/admin/blog", label: "Blog posts", icon: "blog", role: "staff" },
       { to: "/admin/chapters", label: "Chapters", icon: "chapters", role: "admin" },

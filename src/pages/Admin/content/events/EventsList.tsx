@@ -111,6 +111,11 @@ export default function EventsList() {
         error={error}
         emptyMessage="No events match these filters yet."
         editHref={(r) => `/admin/events/${r.id}`}
+        renderActions={(r) => (
+          <Link className="admin-button admin-button--ghost" to={`/admin/registrations?event=${r.id}`}>
+            Sign-ups
+          </Link>
+        )}
       />
     </div>
   );

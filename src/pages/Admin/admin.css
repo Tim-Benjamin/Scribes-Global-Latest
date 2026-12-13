@@ -1304,3 +1304,29 @@ body > #root > .admin-loading,
 .admin-nt-buttons > .admin-form-field__label { padding: 0; margin-bottom: 0.4rem; font-size: 0.86rem; font-weight: 650; }
 .admin-nt-set > legend .admin-table__muted,
 .admin-nt-buttons .admin-form-field__label .admin-table__muted { font-weight: 450; }
+
+/* ---------- Registrations & RSVPs ---------- */
+.admin-att-top { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.8rem; margin-bottom: 1rem; }
+.admin-att-event { flex: 1 1 22rem; max-width: 34rem; }
+.admin-att-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.75rem;
+  margin: 0 0 1.25rem;
+}
+.admin-att-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 1rem 1.1rem;
+  border-radius: 18px;
+  background: var(--a-card);
+  border: 1px solid var(--a-line);
+}
+.admin-att-stat strong { font-size: 1.9rem; font-weight: 800; line-height: 1; letter-spacing: -0.02em; }
+.admin-att-stat strong span { font-size: 1rem; font-weight: 600; color: var(--a-muted); }
+.admin-att-stat > span { font-size: 0.82rem; color: var(--a-muted); font-weight: 600; }
+.admin-att-tools { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.admin-att-tools .admin-input { width: 16rem; max-width: 100%; }
+.admin-att-table td { white-space: normal; }
+.admin-att-table td a { color: inherit; overflow-wrap: anywhere; }

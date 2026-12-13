@@ -1,0 +1,56 @@
+# Builds the site and uploads it to Hostinger:
+#   - every day at 04:17 (Ghana time), so new events, stories and chapters
+#     added in the admin reach Google without a manual rebuild,
+#   - whenever code is pushed to main,
+#   - and on demand: GitHub → Actions → "Build and deploy" → Run workflow.
+#
+# Needs these repository secrets (GitHub → Settings → Secrets and variables →
+# Actions → New repository secret). See DEPLOY-AUTOMATICALLY.md.
+#   VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY
+#   FTP_SERVER, FTP_USERNAME, FTP_PASSWORD
+#   FTP_SERVER_DIR (optional, default public_html/)
+
+name: Build and deploy
+
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build
+        run: npm run build
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+          # Stop instead of uploading pages with missing events if Supabase
+          # can't be reached during the build.
+          AGENT_BUILD_STRICT: "1"
+
+      - name: Upload to Hostinger
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./dist/
+          server-dir: ${{ secrets.FTP_SERVER_DIR || 'public_html/' }}

@@ -47,6 +47,7 @@ import MinistryForm from "../pages/Admin/content/ministries/MinistryForm";
 import MediaPageSettings from "../pages/Admin/content/media/MediaPageSettings";
 import EventsHeroSettings from "../pages/Admin/content/events/EventsHeroSettings";
 import MomentsAdmin from "../pages/Admin/content/moments/MomentsAdmin";
+import AnnouncementsAdmin from "../pages/Admin/content/announcements/AnnouncementsAdmin";
 import VideoForm from "../pages/Admin/content/videos/VideoForm";
 
 function RootLayout() {
@@ -256,6 +257,14 @@ export const router = createBrowserRouter([
             // Homepage videos are ordinary homepage content, not a
             // moderation/admin-tier resource — staff-level access, same as
             // blog posts and events.
+            {
+                path: "notices",
+                element: (
+                    <RequireRole role="admin">
+                        <AnnouncementsAdmin />
+                    </RequireRole>
+                ),
+            },
             {
                 path: "moments",
                 element: (

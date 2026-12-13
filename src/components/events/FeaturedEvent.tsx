@@ -9,6 +9,7 @@ import {
   type EventItem,
 } from "../../lib/supabase/queries/events";
 import { storageUrl } from "../../lib/supabase/storage";
+import Countdown from "../countdown/Countdown";
 
 type FeaturedEventProps = {
   event: EventItem;
@@ -46,6 +47,7 @@ export default function FeaturedEvent({ event }: FeaturedEventProps) {
               <span className={`evf-chip ev-status ev-status--${status}`}>{sentenceLabel(status)}</span>
             </p>
             <h3 className="evf-title">{event.title}</h3>
+            {status !== "cancelled" ? <Countdown start={event.start_date} end={event.end_date} size="md" className="evf-cd" /> : null}
             {event.description ? <p className="evf-desc">{event.description}</p> : null}
             <dl className="evf-facts">
               <div>

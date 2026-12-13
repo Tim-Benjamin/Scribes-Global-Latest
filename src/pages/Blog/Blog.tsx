@@ -1,7 +1,7 @@
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { storageUrl } from "../../lib/supabase/storage";
-import { formatBlogDate } from "../../lib/supabase/queries/blog";
+import { formatBlogDate, formatCount } from "../../lib/supabase/queries/blog";
 import { useBlogPosts } from "../../hooks/useBlogPosts";
 import {
   Badge, Marquee, Media, Reveal, RollButton, Section, Split, gsap, prefersReducedMotion, useGsap,
@@ -107,6 +107,7 @@ export default function Blog() {
                   {lead.category ? <span className="bl-chip">{lead.category}</span> : null}
                   {leadDate ? <time dateTime={lead.published_at ?? undefined}>{leadDate}</time> : null}
                   {lead.author_name ? <span>{lead.author_name}</span> : null}
+                  <span className="nums">{formatCount(lead.views)} views · {formatCount(lead.likes)} likes</span>
                 </div>
                 <Split as="h2" id="bl-lead-title" text={lead.title ?? ""} className="t-display bl-lead-title" effect="tilt" />
                 <Reveal className="bl-lead-side" stagger={0.1}>

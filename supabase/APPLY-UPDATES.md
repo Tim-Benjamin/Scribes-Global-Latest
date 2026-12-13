@@ -22,8 +22,14 @@ What it sets up:
   TikTok posts.
 - **Page backgrounds** (new): the photo/video behind each signature event on
   the Events page and behind the Media page hero.
-- **Scribes Moments** (new): groups and items, disappearing after 1–7 days or
+- **Scribes Moments**: groups and items, disappearing after 1–7 days or
   pinned, with anonymous view counts.
+- **Notices** (new, 13 December): the pop-up notices that rise into the corner
+  of every page on a fresh visit.
+- **Blog boosts** (new, 13 December): extra views and likes an admin adds on
+  top of the real counts.
+- **Story views** (fixed, 13 December): a safe counter visitors can use, so
+  each visit to a story adds a view.
 
 The same SQL is also in `supabase/migrations/` if you use the Supabase CLI
 (`supabase db push`).
@@ -39,16 +45,38 @@ supabase functions deploy media-submit
 
 ## 3. Build and upload the site
 
+Once you've set up the automatic deploy (see `DEPLOY-AUTOMATICALLY.md`),
+pushing to GitHub does this for you, and it also runs every day.
+To do it by hand instead:
+
 ```bash
 npm run build
 ```
 
 Then upload the contents of the `dist` folder to Hostinger as usual.
 
+**Build again whenever you add or change an event.** The build writes each
+event's date and place into the pages Google reads. Until you rebuild and
+upload, Google only sees the events that existed at the last build. The site
+itself shows new events straight away either way.
+
+## 4. Tell Google about the new pages (once)
+
+1. Go to https://search.google.com/search-console and add `scribesglobal.org`
+   (choose "Domain" and follow the steps, or "URL prefix" with
+   `https://scribesglobal.org/`).
+2. **Sitemaps** → enter `sitemap.xml` → **Submit**.
+3. **URL inspection** → paste `https://scribesglobal.org/events` →
+   **Request indexing**. Do the same for each upcoming event's page.
+
+Google usually picks up the changes within a few days to a couple of weeks.
+
 ## Where things are in the admin
 
 | To do this | Go to |
 | --- | --- |
+| Post a pop-up notice (event, chapter registration, heads-up) | **Notices** → New notice |
+| Boost a story's views or likes | **Blog posts** → **Boost** on the story's row |
 | Post a status | **Moments** → New group → add photos, videos or text |
 | Choose the Events page backgrounds | **Events hero** |
 | Choose the Media page hero, Instagram/TikTok posts, hashtags, featured video | **Media page** |

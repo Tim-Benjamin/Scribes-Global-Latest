@@ -10,6 +10,7 @@ import {
   type EventItem,
 } from "../../../lib/supabase/queries/events";
 import { storageUrl } from "../../../lib/supabase/storage";
+import Countdown from "../../countdown/Countdown";
 
 type EventDetailHeroProps = {
   event: EventItem;
@@ -120,6 +121,12 @@ export default function EventDetailHero({ event }: EventDetailHeroProps) {
           <dd>{sentenceLabel(status)}</dd>
         </div>
       </dl>
+
+      {status === "upcoming" || status === "ongoing" ? (
+        <div className="wrap evd-cd evd-fade">
+          <Countdown start={event.start_date} end={event.end_date} size="lg" label="The countdown is on" />
+        </div>
+      ) : null}
 
       <div className="evd-pic">
         {showImage ? (

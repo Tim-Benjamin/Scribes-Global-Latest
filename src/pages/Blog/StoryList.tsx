@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { gsap, isTouchDevice, prefersReducedMotion } from "../../fx";
-import { formatBlogDate } from "../../lib/supabase/queries/blog";
+import { formatBlogDate, formatCount } from "../../lib/supabase/queries/blog";
 import { storageUrl } from "../../lib/supabase/storage";
 
 export interface StoryListPost {
@@ -14,6 +14,8 @@ export interface StoryListPost {
   published_at: string | null;
   reading_time?: number | null;
   author_name: string | null;
+  views?: number | null;
+  likes?: number | null;
 }
 
 /**
@@ -85,6 +87,11 @@ export default function StoryList({ posts, minRead }: { posts: StoryListPost[]; 
                 <span className="hl-aside">
                   {post.author_name ? <span className="bl-author">{post.author_name}</span> : null}
                   {post.reading_time ? <span className="nums">{post.reading_time} {minRead}</span> : null}
+                  {post.views != null ? (
+                    <span className="bl-counts nums">
+                      {formatCount(post.views)} {post.views === 1 ? "view" : "views"} · {formatCount(post.likes)} {post.likes === 1 ? "like" : "likes"}
+                    </span>
+                  ) : null}
                 </span>
               </Link>
             </li>

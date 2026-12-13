@@ -55,6 +55,102 @@ export type Database = {
           },
         ]
       }
+      announcements: {
+        Row: {
+          background: string
+          body: string | null
+          chapter_ids: number[]
+          chapter_scope: string | null
+          created_at: string
+          ends_at: string | null
+          event_id: number | null
+          id: number
+          image_alt: string | null
+          image_path: string | null
+          kind: string
+          label: string
+          meta: string | null
+          primary_label: string | null
+          primary_url: string | null
+          published: boolean
+          secondary_label: string | null
+          secondary_url: string | null
+          sort_order: number
+          starts_at: string
+          title: string | null
+          updated_at: string
+        }
+        Insert: {
+          background?: string
+          body?: string | null
+          chapter_ids?: number[]
+          chapter_scope?: string | null
+          created_at?: string
+          ends_at?: string | null
+          event_id?: number | null
+          id?: never
+          image_alt?: string | null
+          image_path?: string | null
+          kind?: string
+          label?: string
+          meta?: string | null
+          primary_label?: string | null
+          primary_url?: string | null
+          published?: boolean
+          secondary_label?: string | null
+          secondary_url?: string | null
+          sort_order?: number
+          starts_at?: string
+          title?: string | null
+          updated_at?: string
+        }
+        Update: {
+          background?: string
+          body?: string | null
+          chapter_ids?: number[]
+          chapter_scope?: string | null
+          created_at?: string
+          ends_at?: string | null
+          event_id?: number | null
+          id?: never
+          image_alt?: string | null
+          image_path?: string | null
+          kind?: string
+          label?: string
+          meta?: string | null
+          primary_label?: string | null
+          primary_url?: string | null
+          published?: boolean
+          secondary_label?: string | null
+          secondary_url?: string | null
+          sort_order?: number
+          starts_at?: string
+          title?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      blog_post_boosts: {
+        Row: {
+          likes: number
+          post_id: number
+          updated_at: string
+          views: number
+        }
+        Insert: {
+          likes?: number
+          post_id: number
+          updated_at?: string
+          views?: number
+        }
+        Update: {
+          likes?: number
+          post_id?: number
+          updated_at?: string
+          views?: number
+        }
+        Relationships: []
+      }
       blog_comments: {
         Row: {
           content: string
@@ -1999,6 +2095,7 @@ export type Database = {
       increment_post_views: { Args: { p_post_id: number }; Returns: undefined }
       is_admin: { Args: never; Returns: boolean }
       record_moment_view: { Args: { p_item_id: number }; Returns: undefined }
+      record_post_view: { Args: { p_post_id: number }; Returns: number | null }
       is_staff: { Args: never; Returns: boolean }
       refresh_event_statuses: { Args: never; Returns: undefined }
     }

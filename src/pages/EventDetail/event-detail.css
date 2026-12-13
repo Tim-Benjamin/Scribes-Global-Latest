@@ -1134,3 +1134,8 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Countdown under the facts strip */
+.evd-cd {
+  padding-block: clamp(1.5rem, 4vw, 3rem) clamp(1.5rem, 4vw, 2.5rem);
+}

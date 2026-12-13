@@ -7,6 +7,7 @@ import RollButton from "../../../fx/RollButton";
 import Media from "../../../fx/Media";
 import Reveal from "../../../fx/Reveal";
 import { HOME_EVENTS } from "../../../content/home";
+import Countdown from "../../../components/countdown/Countdown";
 
 interface HomeEventsProps {
   events: FeaturedEventItem[];
@@ -67,6 +68,7 @@ export default function HomeEvents({ events, loading, error, onRetry }: HomeEven
                       {event.location ? <span>{event.location}</span> : null}
                       {status ? <span className="he-card-status">{status}</span> : null}
                     </p>
+                    <Countdown start={event.start_date} end={event.end_date} size="md" className="he-card-cd" />
                     <RollButton to={`/events/${event.slug}`} cursor="Event">View event</RollButton>
                   </div>
                   <Media className="he-card-media" src={image} alt={event.title} parallax={10} reveal="none" />

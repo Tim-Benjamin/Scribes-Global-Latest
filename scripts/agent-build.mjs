@@ -81,6 +81,9 @@ async function loadData() {
       try {
         data[k] = await fn();
       } catch (e) {
+        // In the automatic daily deploy, stop rather than publish pages with
+        // events or stories missing because the database couldn't be reached.
+        if (process.env.AGENT_BUILD_STRICT) throw new Error(`[agent-build] ${k}: ${e.message.split("\n")[0]}`);
         console.warn(`[agent-build] ${k}: skipped (${e.message.split("\n")[0]})`);
       }
     }),

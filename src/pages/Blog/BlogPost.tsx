@@ -8,6 +8,9 @@ import { Media, Reveal, RollButton, Section, Split, gsap, useGsap } from "../../
 import Lightbox from "../Media/Lightbox";
 import { BLOG_POST } from "../../content/blog";
 import StoryList from "./StoryList";
+import { LikeButton, PostStats } from "./PostReactions";
+import { usePostCounts } from "./usePostCounts";
+import BlogComments from "./BlogComments";
 import "./blog.css";
 
 /** gallery is a JSON column: keep only usable string paths. */
@@ -23,6 +26,7 @@ export default function BlogPost() {
   const [shot, setShot] = useState<number | null>(null);
   const closeShot = useCallback(() => setShot(null), []);
   const pageRef = useRef<HTMLDivElement>(null);
+  const counts = usePostCounts(post);
 
   // Reading progress: the bar fills as the article body passes.
   useGsap(({ reduced, scope }) => {
@@ -113,6 +117,7 @@ export default function BlogPost() {
               ) : null}
               {published ? <time className="bp-meta-item" dateTime={post.published_at ?? undefined}>{published}</time> : null}
               {post.reading_time ? <span className="bp-meta-item nums">{post.reading_time} {BLOG_POST.minRead}</span> : null}
+              <PostStats api={counts} />
             </Reveal>
           </div>
         </Section>
@@ -137,6 +142,8 @@ export default function BlogPost() {
                 {tags.map((t) => <li key={t}>#{t}</li>)}
               </ul>
             ) : null}
+            <LikeButton api={counts} />
+            <BlogComments postId={post.id} />
           </div>
         </Section>
 

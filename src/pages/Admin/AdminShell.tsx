@@ -30,6 +30,7 @@ const NAV_SECTIONS: NavSection[] = [
       { to: "/admin/blog", label: "Blog posts", icon: "blog", role: "staff" },
       { to: "/admin/chapters", label: "Chapters", icon: "chapters", role: "admin" },
       { to: "/admin/ministries", label: "Ministries", icon: "ministries", role: "admin" },
+      { to: "/admin/notices", label: "Notices", icon: "notices", role: "admin" },
       { to: "/admin/moments", label: "Moments", icon: "moments", role: "admin" },
       { to: "/admin/media-page", label: "Media page", icon: "mediaPage", role: "admin" },
       { to: "/admin/videos", label: "Homepage videos", icon: "videos", role: "staff" },

@@ -57,6 +57,10 @@ export interface PageDoc {
   changefreq: "daily" | "weekly" | "monthly" | "yearly";
   /** Where the page sits in the site, for breadcrumbs. */
   parent?: { name: string; path: string };
+  /** Events only: still to come (or happening now). */
+  upcoming?: boolean;
+  /** Events only: start date, for ordering. */
+  start?: string;
 }
 
 /* ------------------------------------------------------------- helpers */
@@ -503,9 +507,13 @@ export function dataPages(data: Data): PageDoc[] {
       path,
       kind: "event",
       title: `${e.title} — ${SITE.name} event`,
-      description: clip(`${paras(e.description)[0] ?? e.title}`),
+      description: clip(
+        [`${fmtDate(e.start_date)}${e.location ? `, ${e.location}` : ""}.`, paras(e.description)[0] ?? e.title].join(" "),
+      ),
       h1: e.title,
-      lead: facts[0]?.replace(/\*\*/g, ""),
+      lead: [facts[0]?.replace(/\*\*/g, "").replace(/^When: /, ""), e.location].filter(Boolean).join(" · "),
+      start: e.start_date,
+      upcoming: new Date(e.end_date ?? e.start_date).getTime() >= Date.now() && e.status !== "cancelled",
       priority: e.status === "upcoming" ? 0.8 : 0.4,
       changefreq: e.status === "past" ? "yearly" : "daily",
       parent: { name: "Events", path: "/events" },
@@ -525,8 +533,22 @@ export function dataPages(data: Data): PageDoc[] {
           location:
             e.event_type === "virtual"
               ? { "@type": "VirtualLocation", url: e.virtual_link || absolute(path) }
-              : { "@type": "Place", name: e.location || "To be announced", address: e.location || "Ghana" },
+              : {
+                  "@type": "Place",
+                  name: e.location || "To be announced",
+                  address: {
+                    "@type": "PostalAddress",
+                    ...(e.location ? { streetAddress: e.location } : {}),
+                    addressCountry: SITE.country,
+                  },
+                  ...(e.latitude != null && e.longitude != null
+                    ? { geo: { "@type": "GeoCoordinates", latitude: e.latitude, longitude: e.longitude } }
+                    : {}),
+                },
           organizer: { "@id": `${SITE.url}/#organization` },
+          ...(e.registration_enabled || e.rsvp_enabled
+            ? { offers: { "@type": "Offer", url: absolute(path), price: 0, priceCurrency: "GHS", availability: "https://schema.org/InStock" } }
+            : {}),
           url: absolute(path),
           ...(img("event-media", e.hero_image) ? { image: img("event-media", e.hero_image) } : {}),
         },
@@ -626,7 +648,28 @@ export function linkCollections(pages: PageDoc[], data: PageDoc[]) {
         : { paragraphs: [empty] }),
     });
   };
-  attach("/events", "Events", "/events/", "No public events are listed right now. New gatherings appear here when they are announced.");
+  // Events: upcoming ones first under their own heading, each with date and place.
+  const events = pages.find((p) => p.path === "/events");
+  if (events) {
+    const all = byPrefix("/events/");
+    const line = (d: PageDoc) => `[${d.h1}](${d.path})${d.lead ? ` — ${d.lead}` : ""}`;
+    const upcoming = all.filter((d) => d.upcoming).sort((a, b) => (a.start ?? "").localeCompare(b.start ?? ""));
+    const past = all.filter((d) => !d.upcoming);
+    events.blocks.unshift(
+      { heading: "Upcoming events", ...(upcoming.length ? { list: upcoming.map(line) } : { paragraphs: ["No upcoming events are listed right now. New gatherings appear here when they are announced."] }) },
+      ...(past.length ? [{ heading: "Past events", list: past.map(line) }] : []),
+    );
+    if (upcoming.length) {
+      events.schema = [
+        ...(events.schema ?? []),
+        {
+          "@type": "ItemList",
+          name: "Upcoming Scribes Global events",
+          itemListElement: upcoming.map((d, i) => ({ "@type": "ListItem", position: i + 1, url: absolute(d.path) })),
+        },
+      ];
+    }
+  }
   attach("/chapters", "Active chapters", "/chapters/", "Chapter listings are being updated.");
   attach("/blog", "Latest stories", "/blog/", "No stories have been published yet.");
 }

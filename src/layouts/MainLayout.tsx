@@ -6,6 +6,7 @@ import Cursor from "../fx/Cursor";
 import Curtain from "../fx/Curtain";
 import Preloader from "../fx/Preloader";
 import ThemeController from "../fx/ThemeController";
+import NoticeDeck from "../components/notices/NoticeDeck";
 import "../fx/fx.css";
 import "../components/layout/layout.css";
 
@@ -28,6 +29,7 @@ export default function MainLayout({ children }: MainLayoutProps) {
       </main>
 
       <Footer />
+      <NoticeDeck />
     </div>
   );
 }

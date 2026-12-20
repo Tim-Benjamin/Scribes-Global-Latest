@@ -7,9 +7,19 @@ import "./notices.css";
 
 /** "closed" for the rest of this visit once the visitor closes the deck. */
 const VISIT_KEY = "sg-notices";
+/** Set once the visitor has paged through the deck: the swipe hint stops. */
+const SWIPED_KEY = "sg-notices-swiped";
 
 type Mode = "waiting" | "open" | "closing" | "closed";
 type Leaving = { notice: Notice; dir: 1 | -1; key: number };
+
+function swipedBefore() {
+  try {
+    return sessionStorage.getItem(SWIPED_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
 
 function closedThisVisit() {
   try {
@@ -37,6 +47,7 @@ export default function NoticeDeck() {
   const [index, setIndex] = useState(0);
   const [leaving, setLeaving] = useState<Leaving | null>(null);
   const [entered, setEntered] = useState(false);
+  const [swiped, setSwiped] = useState(swipedBefore);
   const cardRef = useRef<HTMLDivElement>(null);
   const drag = useRef<{ x: number; y: number; id: number; dx: number; dy: number } | null>(null);
   const pillRef = useRef<HTMLButtonElement>(null);
@@ -70,13 +81,23 @@ export default function NoticeDeck() {
   const count = notices.length;
   const current = notices[index % Math.max(count, 1)];
 
+  const markSwiped = useCallback(() => {
+    setSwiped(true);
+    try {
+      sessionStorage.setItem(SWIPED_KEY, "1");
+    } catch {
+      /* private mode */
+    }
+  }, []);
+
   const go = useCallback(
     (dir: 1 | -1) => {
       if (count < 2) return;
+      markSwiped();
       setLeaving({ notice: notices[index], dir, key: Date.now() });
       setIndex((i) => (i + dir + count) % count);
     },
-    [count, index, notices],
+    [count, index, notices, markSwiped],
   );
 
   const close = useCallback(() => {
@@ -105,6 +126,7 @@ export default function NoticeDeck() {
     if (e.pointerType === "mouse" && e.button !== 0) return;
     if ((e.target as HTMLElement).closest("a,button")) return;
     drag.current = { x: e.clientX, y: e.clientY, id: e.pointerId, dx: 0, dy: 0 };
+    if (count > 1) markSwiped();
   };
   const onPointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
     const d = drag.current;
@@ -160,13 +182,14 @@ export default function NoticeDeck() {
     );
   }
 
+  const hinting = count > 1 && !swiped;
   const behind = [1, 2].filter((k) => k < count).map((k) => notices[(index + k) % count]);
 
   return (
     <>
       <div className={`nd-scrim${mode === "closing" ? " is-out" : ""}`} onClick={close} aria-hidden="true" />
       <section
-        className={`nd${mode === "closing" ? " is-closing" : ""}${entered ? " is-reopened" : ""}`}
+        className={`nd${mode === "closing" ? " is-closing" : ""}${entered ? " is-reopened" : ""}${hinting ? " is-hinting" : ""}`}
         aria-label="Notices"
         aria-roledescription="carousel"
         onKeyDown={onKeyDown}
@@ -217,6 +240,15 @@ export default function NoticeDeck() {
             </div>
           ) : null}
 
+          {hinting ? (
+            <span className="nd-hint" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16">
+                <path d="M14 6l-6 6 6 6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              Swipe · {count} notices
+            </span>
+          ) : null}
+
           <button type="button" className="nd-close" onClick={close} aria-label="Close notices">
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
               <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
@@ -241,6 +273,7 @@ export default function NoticeDeck() {
                     if (i === index) return;
                     setLeaving({ notice: notices[index], dir: i > index ? 1 : -1, key: Date.now() });
                     setIndex(i);
+                    markSwiped();
                   }}
                 />
               ))}

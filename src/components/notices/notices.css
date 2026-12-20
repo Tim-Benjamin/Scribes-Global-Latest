@@ -401,3 +401,76 @@
     animation-iteration-count: 1 !important;
   }
 }
+
+/* ---------- swipe hint: shown until the visitor pages through the deck ---------- */
+/* Twice, ~2s after the deck lands: the front card slides aside and the next
+   card leans forward as if to take its place, then both settle back. */
+.nd.is-hinting .nd-front {
+  animation: nd-nudge-front 2.6s 1.9s cubic-bezier(0.45, 0, 0.25, 1) 2 both;
+}
+.nd.is-hinting .nd-sheet--1 {
+  animation:
+    nd-fan 0.8s 0.45s cubic-bezier(0.22, 1, 0.36, 1) both,
+    nd-nudge-next 2.6s 1.9s cubic-bezier(0.45, 0, 0.25, 1) 2;
+}
+@keyframes nd-nudge-front {
+  0%, 12% { transform: none; }
+  32% { transform: translateX(-34px) rotate(-3.5deg); }
+  44% { transform: translateX(-26px) rotate(-2.6deg); }
+  64%, 100% { transform: none; }
+}
+@keyframes nd-nudge-next {
+  0%, 12% { transform: var(--fan); opacity: 0.75; }
+  32%, 44% { transform: translate(6px, -4px) rotate(0.5deg) scale(1.01); opacity: 1; }
+  64%, 100% { transform: var(--fan); opacity: 0.75; }
+}
+
+.nd-hint {
+  position: absolute;
+  top: 0.75rem;
+  right: 3.6rem;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  height: 32px;
+  margin-top: 4px;
+  padding: 0 0.75rem 0 0.55rem;
+  border-radius: 999px;
+  background: rgba(22, 12, 34, 0.62);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 800;
+  pointer-events: none;
+  backdrop-filter: blur(8px);
+  animation: nd-hint-in 0.5s 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.nd-hint svg { animation: nd-hint-arrow 1.3s 2.1s ease-in-out infinite; }
+@keyframes nd-hint-in {
+  from { opacity: 0; transform: translateX(10px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes nd-hint-arrow {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(-4px); }
+}
+
+/* Phones: show the next card as a coloured edge on the right so the nudge
+   reveals it, as on desktop. */
+@media (max-width: 640px) {
+  .nd.is-hinting .nd-sheet--1 {
+    display: block;
+    --fan: translate(10px, 0) scale(0.97);
+    border-radius: 20px;
+  }
+  @keyframes nd-nudge-front {
+    0%, 12% { transform: none; }
+    32% { transform: translateX(-44px) rotate(-2deg); }
+    44% { transform: translateX(-34px) rotate(-1.5deg); }
+    64%, 100% { transform: none; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nd.is-hinting .nd-front, .nd.is-hinting .nd-sheet--1, .nd-hint, .nd-hint svg { animation: none !important; }
+}
